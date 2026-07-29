@@ -1,0 +1,3565 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lumex | Grow Your Future</title>
+<meta name="description" content="Lumex is free finance tracking built for students — log income and expenses in seconds, set savings goals and budgets, and get advice from an AI advisor that actually reads your real numbers.">
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23a78bfa'/%3E%3Cstop offset='100%25' stop-color='%236d28d9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='%230d0820'/%3E%3Cpath d='M256 96 L376 256 L256 416 L136 256 Z' fill='url(%23g)'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0d0820">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lumex">
+<meta property="og:title" content="Lumex | Grow Your Future">
+<meta property="og:description" content="Free finance tracking built for students — log spending in seconds, set goals and budgets, and get advice from an AI advisor that reads your real numbers.">
+<!-- og:image needs a real hosted https:// URL to work — social platforms fetch
+     it over HTTP and won't render a data: URI here. Host og-image.png (provided
+     separately) at your domain root and point this at e.g. https://yoursite.com/og-image.png -->
+<meta property="og:image" content="/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lumex | Grow Your Future">
+<meta name="twitter:description" content="Free finance tracking built for students — log spending in seconds, set goals and budgets, and get advice from an AI advisor that reads your real numbers.">
+<meta name="twitter:image" content="/og-image.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&amp;family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&amp;family=JetBrains+Mono:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+                <style>/* ─── TOKENS ─────────────────────────────────────────────── */
+:root {
+  --purple:     #8b5cf6;
+  --purple-d:   #6d28d9;
+  --purple-l:   #a78bfa;
+  --violet:     #7c3aed;
+  --sky:        #38bdf8;
+  --green:      #34d399;
+  --red:        #f87171;
+  --amber:      #fbbf24;
+
+  --bg:         #06030f;
+  --bg-2:       #0d0820;
+  --surface:    rgba(255,255,255,0.04);
+  --surface-2:  rgba(255,255,255,0.07);
+  --border:     rgba(255,255,255,0.08);
+  --border-2:   rgba(255,255,255,0.14);
+
+  --text:       rgba(255,255,255,0.9);
+  --text-muted: rgba(255,255,255,0.45);
+  --text-dim:   rgba(255,255,255,0.25);
+
+  --r-xl:   20px;
+  --r-lg:   14px;
+  --r-md:   10px;
+  --r-pill: 9999px;
+
+  --font-display: 'Clash Display', sans-serif;
+  --font-body:    'Bricolage Grotesque', sans-serif;
+  --font-mono:    'JetBrains Mono', monospace;
+
+  --glow-purple: 0 0 60px rgba(139,92,246,0.25), 0 0 120px rgba(139,92,246,0.1);
+  --shadow:      0 4px 24px rgba(0,0,0,0.4);
+  --shadow-lg:   0 16px 64px rgba(0,0,0,0.6);
+}
+
+/* ─── RESET ──────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+/* ─── BASE ───────────────────────────────────────────────── */
+body {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--text-muted);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  color: var(--text);
+  line-height: 1.12;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* ─── AMBIENT ORBS ───────────────────────────────────────── */
+.ambient {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.35;
+  animation: orbDrift 12s ease-in-out infinite;
+}
+.orb-1 { width: 500px; height: 500px; background: radial-gradient(circle, #7c3aed, transparent 70%); top: -100px; left: -100px; animation-delay: 0s; }
+.orb-2 { width: 400px; height: 400px; background: radial-gradient(circle, #38bdf8, transparent 70%); top: 30%; right: -80px; animation-delay: -4s; }
+.orb-3 { width: 350px; height: 350px; background: radial-gradient(circle, #8b5cf6, transparent 70%); bottom: 20%; left: 20%; animation-delay: -8s; }
+.orb-4 { width: 280px; height: 280px; background: radial-gradient(circle, #06b6d4, transparent 70%); bottom: -50px; right: 30%; animation-delay: -2s; }
+
+@keyframes orbDrift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -20px) scale(1.05); }
+  66% { transform: translate(-20px, 15px) scale(0.97); }
+}
+
+/* ─── NAV ────────────────────────────────────────────────── */
+#navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 900;
+  height: 64px; display: flex; align-items: center;
+  background: rgba(6,3,15,0.7);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  transition: all 0.3s;
+}
+.nav-container {
+  width: 100%; max-width: 1160px; margin: 0 auto; padding: 0 32px;
+  display: flex; align-items: center; gap: 32px;
+}
+.nav-brand {
+  font-family: var(--font-display);
+  font-size: 17px; font-weight: 700; letter-spacing: 3px;
+  color: var(--text); cursor: pointer; flex-shrink: 0;
+  display: flex; align-items: center; gap: 8px;
+}
+.brand-icon { color: var(--purple-l); font-size: 20px; }
+.nav-links {
+  display: flex; list-style: none; gap: 2px; flex: 1;
+}
+.nav-links a {
+  text-decoration: none; color: var(--text-muted); font-size: 14px; font-weight: 500;
+  padding: 6px 14px; border-radius: var(--r-pill);
+  transition: all 0.2s;
+}
+.nav-links a:hover, .nav-links a.active {
+  color: var(--text); background: var(--surface-2);
+}
+.nav-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.nav-login {
+  text-decoration: none; color: var(--text-muted); font-size: 14px; font-weight: 500;
+  padding: 7px 16px; border-radius: var(--r-pill); transition: color 0.2s;
+}
+.nav-login:hover { color: var(--text); }
+.nav-cta {
+  text-decoration: none; background: var(--purple);
+  color: #fff; font-size: 14px; font-weight: 600;
+  padding: 8px 20px; border-radius: var(--r-pill);
+  transition: all 0.2s;
+}
+.nav-cta:hover { background: var(--violet); transform: translateY(-1px); }
+
+/* ─── REVEAL ANIMATIONS ──────────────────────────────────── */
+.reveal {
+  opacity: 0; transform: translateY(32px);
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.visible { opacity: 1; transform: none; }
+
+/* ─── SECTIONS ───────────────────────────────────────────── */
+.section {
+  position: relative; z-index: 1;
+  padding: 100px 2rem 80px;
+  min-height: 100vh; display: flex; align-items: center; justify-content: center;
+}
+.section.compact { min-height: auto; padding: 60px 2rem; }
+.section-inner {
+  width: 100%; max-width: 1140px; margin: 0 auto;
+}
+.section-header { text-align: center; margin-bottom: 60px; }
+.section-eyebrow {
+  font-family: var(--font-mono); font-size: 11px; font-weight: 500;
+  letter-spacing: 3px; text-transform: uppercase;
+  color: var(--purple-l); margin-bottom: 16px;
+}
+.section-h2 { font-size: 48px; font-weight: 700; color: var(--text); }
+.section-h2 em { font-style: normal; color: var(--purple-l); }
+.gradient-text {
+  background: linear-gradient(135deg, var(--purple-l), var(--sky));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── HERO ───────────────────────────────────────────────── */
+.hero-section {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 60px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-top: 120px;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(139,92,246,0.12); border: 1px solid rgba(139,92,246,0.3);
+  color: var(--purple-l); font-size: 12px; font-weight: 500;
+  padding: 6px 14px; border-radius: var(--r-pill); margin-bottom: 24px;
+  font-family: var(--font-mono);
+}
+.badge-dot {
+  width: 6px; height: 6px; border-radius: 50%; background: var(--purple-l);
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
+.hero-h1 { font-size: 62px; font-weight: 700; color: var(--text); margin-bottom: 20px; line-height: 1.08; }
+.hero-sub { font-size: 17px; color: var(--text-muted); line-height: 1.7; margin-bottom: 32px; max-width: 480px; }
+.hero-btns { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+.btn-primary {
+  font-family: var(--font-body); background: var(--purple);
+  color: #fff; font-size: 15px; font-weight: 600;
+  padding: 13px 28px; border-radius: var(--r-pill); border: none;
+  cursor: pointer; transition: all 0.2s;
+}
+.btn-primary:hover { background: var(--violet); transform: translateY(-2px); }
+.btn-primary.glow { box-shadow: 0 0 30px rgba(139,92,246,0.4); }
+.btn-primary.large { font-size: 16px; padding: 15px 36px; }
+.btn-ghost {
+  font-family: var(--font-body); background: var(--surface);
+  color: var(--text-muted); font-size: 15px; font-weight: 600;
+  padding: 13px 28px; border-radius: var(--r-pill);
+  border: 1px solid var(--border-2); cursor: pointer; transition: all 0.2s;
+}
+.btn-ghost:hover { background: var(--surface-2); color: var(--text); }
+.hero-note { font-size: 12px; color: var(--text-dim); font-family: var(--font-mono); }
+
+/* Hero dashboard preview */
+.hero-card-wrap { position: relative; }
+.hero-dashboard-preview {
+  background: rgba(13,8,32,0.8);
+  border: 1px solid var(--border-2);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg), 0 0 80px rgba(139,92,246,0.15);
+  backdrop-filter: blur(20px);
+}
+.preview-bar {
+  background: rgba(255,255,255,0.04);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 20px;
+  display: flex; align-items: center; gap: 10px;
+}
+.preview-dots { display: flex; gap: 6px; }
+.preview-dots span { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.15); }
+.preview-dots span:nth-child(1) { background: #ff5f57; }
+.preview-dots span:nth-child(2) { background: #febc2e; }
+.preview-dots span:nth-child(3) { background: #28c840; }
+.preview-title { font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); flex: 1; text-align: center; }
+.preview-status { display: flex; align-items: center; gap: 5px; font-family: var(--font-mono); font-size: 11px; color: var(--green); }
+.status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); animation: pulse 2s ease-in-out infinite; }
+
+.preview-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--border); border-bottom: 1px solid var(--border); }
+.preview-stat { padding: 16px 20px; background: var(--bg-2); }
+.ps-label { font-family: var(--font-mono); font-size: 10px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 4px; }
+.ps-val { font-family: var(--font-display); font-size: 22px; font-weight: 700; color: var(--text); }
+.ps-val.green { color: var(--green); }
+
+.preview-chart { padding: 16px 20px 0; background: var(--bg-2); }
+.preview-chart svg { width: 100%; height: 70px; display: block; }
+
+.preview-entries { padding: 12px 20px; display: flex; flex-direction: column; gap: 8px; background: var(--bg-2); }
+.pe-row { display: flex; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--border); }
+.pe-row:last-child { border-bottom: none; }
+.pe-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.pe-dot.green { background: var(--green); }
+.pe-dot.red { background: var(--red); }
+.pe-info { flex: 1; display: flex; flex-direction: column; gap: 1px; }
+.pe-name { font-family: var(--font-body); font-size: 13px; color: var(--text); font-weight: 500; }
+.pe-date { font-family: var(--font-mono); font-size: 10px; color: var(--text-dim); }
+.pe-amt { font-family: var(--font-display); font-size: 14px; font-weight: 600; }
+.pe-amt.green { color: var(--green); }
+.pe-amt.red { color: var(--red); }
+
+.preview-ai {
+  padding: 12px 20px;
+  background: rgba(139,92,246,0.08);
+  border-top: 1px solid rgba(139,92,246,0.2);
+  display: flex; align-items: center; gap: 10px;
+  font-family: var(--font-body); font-size: 12px; color: var(--text-muted);
+}
+.ai-glyph { color: var(--purple-l); font-size: 16px; }
+
+/* Floating tickers */
+.float-ticker {
+  position: absolute;
+  display: flex; align-items: center; gap: 8px;
+  background: rgba(13,8,32,0.9); border: 1px solid var(--border-2);
+  backdrop-filter: blur(20px); border-radius: 12px;
+  padding: 10px 16px; font-family: var(--font-mono); font-size: 12px; font-weight: 500;
+  color: var(--text); white-space: nowrap;
+  box-shadow: var(--shadow);
+}
+.t1 { top: -18px; right: 40px; animation: floatY 6s ease-in-out infinite; }
+.t2 { bottom: 80px; left: -30px; animation: floatY 7s ease-in-out infinite 1s; }
+.t3 { bottom: -16px; right: 60px; animation: floatY 5.5s ease-in-out infinite 2s; }
+@keyframes floatY {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.ft-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.ft-dot.green { background: var(--green); box-shadow: 0 0 8px var(--green); }
+.ft-dot.red { background: var(--red); box-shadow: 0 0 8px var(--red); }
+.ft-dot.purple { background: var(--purple-l); box-shadow: 0 0 8px var(--purple-l); }
+.ft-label { color: var(--text-dim); font-size: 10px; letter-spacing: 1px; text-transform: uppercase; }
+.ft-val { font-weight: 600; }
+.ft-val.green { color: var(--green); }
+.ft-val.red { color: var(--red); }
+.ft-val.purple { color: var(--purple-l); }
+
+/* ─── STATS BAND ─────────────────────────────────────────── */
+.stats-band {
+  display: flex; align-items: center; justify-content: center;
+  gap: 0; max-width: 900px; margin: 0 auto; width: 100%;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 20px; overflow: hidden;
+}
+.stat-item { flex: 1; text-align: center; padding: 28px 20px; }
+.stat-num {
+  font-family: var(--font-display); font-size: 38px; font-weight: 700;
+  color: var(--text); line-height: 1; margin-bottom: 6px;
+}
+.stat-label { font-size: 13px; color: var(--text-muted); font-family: var(--font-mono); }
+.stat-divider { width: 1px; height: 60px; background: var(--border); flex-shrink: 0; }
+
+/* ─── WHY LUMEX ──────────────────────────────────────────── */
+.why-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; }
+.why-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r-xl); padding: 28px 24px;
+  transition: all 0.3s;
+}
+.why-card:hover { background: var(--surface-2); border-color: rgba(139,92,246,0.3); transform: translateY(-4px); }
+.why-icon { font-size: 24px; margin-bottom: 14px; }
+.why-card h3 { font-family: var(--font-display); font-size: 17px; color: var(--text); margin-bottom: 8px; }
+.why-card p { font-size: 14px; line-height: 1.65; }
+
+/* ─── FEATURES BENTO ─────────────────────────────────────── */
+.features-bento {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: auto auto;
+  gap: 16px;
+}
+.bento-card {
+  border-radius: var(--r-xl); padding: 28px 24px;
+  transition: transform 0.3s;
+}
+.bento-card:hover { transform: translateY(-4px); }
+.bento-lg { grid-column: span 2; }
+.bento-sm { grid-column: span 1; }
+.bento-card.dark {
+  background: linear-gradient(160deg, rgba(13,8,32,0.95), rgba(30,20,60,0.9));
+  border: 1px solid rgba(139,92,246,0.2);
+}
+.bento-card.glass {
+  background: var(--surface); border: 1px solid var(--border);
+  backdrop-filter: blur(20px);
+}
+.bento-card.purple {
+  background: linear-gradient(135deg, rgba(109,40,217,0.25), rgba(139,92,246,0.1));
+  border: 1px solid rgba(139,92,246,0.35);
+}
+.bento-label {
+  font-family: var(--font-mono); font-size: 10px; font-weight: 500;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: var(--purple-l); margin-bottom: 12px;
+}
+.bento-card h3 { font-size: 22px; color: var(--text); margin-bottom: 10px; }
+.bento-card p { font-size: 14px; line-height: 1.65; }
+
+/* Bento mocks */
+.bento-mock { margin-top: 20px; display: flex; flex-direction: column; gap: 8px; }
+.mock-entry {
+  display: flex; align-items: center; gap: 10px;
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 10px; padding: 10px 14px;
+  font-family: var(--font-mono); font-size: 12px;
+}
+.me-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.me-dot.green { background: var(--green); }
+.me-dot.red { background: var(--red); }
+.me-label { flex: 1; color: var(--text); }
+.me-amt { font-weight: 600; }
+.mock-entry.green .me-amt { color: var(--green); }
+.mock-entry.red .me-amt { color: var(--red); }
+.mock-balance {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-top: 6px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.07);
+  font-size: 12px; color: var(--text-muted);
+}
+.mock-balance .green { font-family: var(--font-display); font-size: 20px; font-weight: 700; color: var(--green); }
+
+.mini-bars { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; }
+.mini-bar-row { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--text-muted); font-family: var(--font-mono); }
+.mini-bar-row span:first-child { width: 58px; flex-shrink: 0; }
+.mini-bar-track { flex: 1; height: 6px; background: rgba(255,255,255,0.07); border-radius: 9999px; overflow: hidden; }
+.mini-bar-fill { height: 100%; border-radius: 9999px; }
+.mini-bar-row span:last-child { width: 30px; text-align: right; }
+
+.goal-preview { margin-top: 20px; }
+.gp-name { font-family: var(--font-body); font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 8px; }
+.gp-track { height: 8px; background: rgba(255,255,255,0.1); border-radius: 9999px; overflow: hidden; margin-bottom: 6px; }
+.gp-fill { height: 100%; background: linear-gradient(90deg, var(--purple), var(--purple-l)); border-radius: 9999px; }
+.gp-meta { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); }
+
+.bento-chat { margin-top: 18px; display: flex; flex-direction: column; gap: 8px; }
+.chat-msg {
+  max-width: 85%; padding: 10px 14px; border-radius: 12px;
+  font-size: 12px; line-height: 1.55; font-family: var(--font-body);
+}
+.chat-msg.ai { background: rgba(139,92,246,0.12); border: 1px solid rgba(139,92,246,0.2); color: var(--text); align-self: flex-start; border-bottom-left-radius: 4px; }
+.chat-msg.user { background: rgba(255,255,255,0.08); color: var(--text); align-self: flex-end; border-bottom-right-radius: 4px; }
+
+/* ─── HOW IT WORKS ───────────────────────────────────────── */
+.steps-track { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr; align-items: start; gap: 0; }
+.step-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-xl); padding: 28px 24px; transition: all 0.3s; }
+.step-card:hover { border-color: rgba(139,92,246,0.4); transform: translateY(-4px); }
+.step-num {
+  font-family: var(--font-display); font-size: 42px; font-weight: 700;
+  color: rgba(139,92,246,0.2); line-height: 1; margin-bottom: 14px;
+}
+.step-body h3 { font-family: var(--font-display); font-size: 16px; color: var(--text); margin-bottom: 8px; }
+.step-body p { font-size: 13px; line-height: 1.65; }
+.step-connector {
+  display: flex; align-items: center; justify-content: center;
+  padding-top: 36px; color: rgba(139,92,246,0.3); font-size: 20px;
+  padding-left: 8px; padding-right: 8px;
+}
+.step-connector::before { content: '→'; font-family: var(--font-display); font-weight: 700; }
+
+/* ─── DATA SECTION ───────────────────────────────────────── */
+.data-section { background: linear-gradient(180deg, var(--bg) 0%, rgba(30,10,60,0.4) 50%, var(--bg) 100%); }
+.data-grid { display: grid; grid-template-columns: 320px 1fr; gap: 40px; align-items: center; margin-bottom: 40px; }
+
+.data-fact-card {
+  background: rgba(139,92,246,0.06); border: 1px solid rgba(139,92,246,0.2);
+  border-radius: 20px; padding: 28px; min-height: 240px;
+  transition: all 0.25s ease;
+}
+.dfc-icon { width: 14px; height: 14px; border-radius: 50%; margin-bottom: 12px; background: var(--purple-l); }
+.dfc-eyebrow { font-family: var(--font-mono); font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--purple-l); margin-bottom: 8px; }
+.dfc-amount { font-family: var(--font-display); font-size: 44px; font-weight: 700; color: var(--text); line-height: 1; margin-bottom: 12px; }
+.dfc-desc { font-size: 13px; color: var(--text-muted); line-height: 1.65; margin-bottom: 12px; }
+.dfc-source { font-family: var(--font-mono); font-size: 10px; color: rgba(139,92,246,0.5); }
+
+.data-bars { display: flex; flex-direction: column; gap: 14px; }
+.chart-bar-item { cursor: pointer; padding: 6px 0; transition: opacity 0.2s; }
+.chart-bar-item:hover { opacity: 0.9; }
+.cbi-label { font-family: var(--font-body); font-size: 13px; font-weight: 500; color: var(--text-muted); margin-bottom: 7px; }
+.cbi-track { height: 10px; background: rgba(255,255,255,0.06); border-radius: 9999px; overflow: hidden; margin-bottom: 5px; }
+.cbi-fill { height: 100%; border-radius: 9999px; width: 0; transition: width 1.2s cubic-bezier(0.16,1,0.3,1); }
+.cbi-meta { display: flex; justify-content: space-between; }
+.cbi-pct { font-family: var(--font-mono); font-size: 11px; font-weight: 600; color: var(--text-muted); }
+.cbi-amt { font-family: var(--font-mono); font-size: 11px; color: var(--text-dim); }
+.hover-hint { font-size: 11px; color: var(--text-dim); text-align: center; margin-top: 8px; font-family: var(--font-mono); }
+
+.data-pills { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+.data-pill {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 16px; padding: 20px 28px; min-width: 150px; text-align: center;
+  transition: all 0.2s;
+}
+.data-pill:hover { border-color: rgba(139,92,246,0.3); background: rgba(139,92,246,0.06); }
+.dp-num { font-family: var(--font-display); font-size: 34px; font-weight: 700; color: var(--purple-l); line-height: 1; margin-bottom: 6px; }
+.dp-label { font-size: 12px; color: var(--text-muted); font-family: var(--font-mono); }
+
+/* ─── PRICING ────────────────────────────────────────────── */
+.pricing-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; align-items: start; }
+.price-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r-xl); padding: 32px 28px;
+  transition: all 0.3s; position: relative;
+}
+.price-card:hover { transform: translateY(-4px); border-color: rgba(139,92,246,0.3); }
+.price-card.featured {
+  background: linear-gradient(160deg, rgba(109,40,217,0.2), rgba(139,92,246,0.08));
+  border-color: rgba(139,92,246,0.4);
+  box-shadow: 0 0 60px rgba(139,92,246,0.15);
+}
+.pc-badge {
+  position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
+  background: var(--purple); color: #fff;
+  font-family: var(--font-mono); font-size: 10px; font-weight: 600;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  padding: 4px 14px; border-radius: 9999px;
+}
+.pc-plan {
+  font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: var(--purple-l); margin-bottom: 10px;
+}
+.pc-price {
+  font-family: var(--font-display); font-size: 52px; font-weight: 700;
+  color: var(--text); line-height: 1; margin-bottom: 12px;
+}
+.pc-price span { font-size: 16px; color: var(--text-dim); font-weight: 400; }
+.pc-desc { font-size: 13px; color: var(--text-muted); margin-bottom: 24px; line-height: 1.6; }
+.pc-features { list-style: none; display: flex; flex-direction: column; gap: 9px; margin-bottom: 28px; }
+.pc-features li { font-size: 13px; font-family: var(--font-body); display: flex; align-items: center; gap: 8px; }
+.pc-features li::before { font-size: 11px; flex-shrink: 0; }
+.pc-features li.on { color: var(--text-muted); }
+.pc-features li.on::before { content: '✓'; color: var(--green); font-weight: 700; }
+.pc-features li.off { color: var(--text-dim); }
+.pc-features li.off::before { content: '✗'; color: var(--text-dim); }
+.pc-btn {
+  width: 100%; padding: 13px; border-radius: 9999px;
+  font-family: var(--font-body); font-size: 14px; font-weight: 600;
+  cursor: pointer; border: none; transition: all 0.2s;
+}
+.pc-btn:hover { transform: translateY(-1px); opacity: 0.9; }
+.pc-btn.primary { background: var(--purple); color: #fff; }
+.pc-btn.outline {
+  background: transparent; border: 1.5px solid var(--border-2);
+  color: var(--text-muted);
+}
+.pc-btn.outline:hover { border-color: var(--purple-l); color: var(--text); }
+.pc-fine { font-family: var(--font-mono); font-size: 11px; color: var(--text-dim); text-align: center; margin-top: 8px; }
+
+/* ─── TESTIMONIALS ───────────────────────────────────────── */
+.testi-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+.testi-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r-xl); padding: 28px 24px;
+  transition: all 0.3s;
+}
+.testi-card:hover { border-color: rgba(139,92,246,0.3); transform: translateY(-4px); }
+.testi-stars { color: var(--amber); font-size: 13px; margin-bottom: 14px; letter-spacing: 2px; }
+.testi-card p { font-size: 14px; line-height: 1.7; color: var(--text-muted); font-style: italic; margin-bottom: 20px; }
+.testi-author { display: flex; align-items: center; gap: 10px; }
+.testi-avatar {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--purple), var(--purple-d));
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-size: 13px; font-weight: 700; color: #fff;
+  flex-shrink: 0;
+}
+.testi-name { font-family: var(--font-display); font-size: 14px; font-weight: 600; color: var(--text); }
+.testi-meta { font-family: var(--font-mono); font-size: 11px; color: var(--text-dim); }
+
+/* ─── FAQ ────────────────────────────────────────────────── */
+.faq-list { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+.faq-item {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r-lg); overflow: hidden; transition: border-color 0.2s;
+}
+.faq-item.open { border-color: rgba(139,92,246,0.3); }
+.faq-q {
+  width: 100%; display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; padding: 20px 24px; background: none; border: none; cursor: pointer;
+  font-family: var(--font-display); font-size: 15px; font-weight: 600; color: var(--text);
+  text-align: left;
+}
+.faq-chevron { flex-shrink: 0; width: 18px; height: 18px; color: var(--purple-l); transition: transform 0.25s; }
+.faq-chevron svg { width: 100%; height: 100%; }
+.faq-item.open .faq-chevron { transform: rotate(180deg); }
+.faq-a { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
+.faq-a p { padding: 0 24px 20px; font-size: 14px; line-height: 1.7; color: var(--text-muted); }
+.faq-item.open .faq-a { max-height: 240px; }
+
+/* ─── SAVINGS CALCULATOR ─────────────────────────────────── */
+.calc-card {
+  max-width: 620px; margin: 0 auto; background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r-xl); padding: 40px; display: flex; flex-direction: column; gap: 32px;
+}
+.calc-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.calc-field label { display: block; font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); margin-bottom: 8px; }
+.calc-input-wrap {
+  display: flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border); border-radius: var(--r-md); padding: 12px 16px;
+}
+.calc-input-wrap span { color: var(--text-dim); font-family: var(--font-mono); }
+.calc-input-wrap input {
+  background: none; border: none; outline: none; color: var(--text);
+  font-family: var(--font-display); font-size: 18px; font-weight: 600; width: 100%;
+}
+.calc-result { text-align: center; padding-top: 24px; border-top: 1px solid var(--border); }
+.calc-result-label { font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); margin-bottom: 8px; }
+.calc-result-val { font-family: var(--font-display); font-size: 40px; font-weight: 700; color: var(--purple-l); }
+.calc-result-sub { font-family: var(--font-mono); font-size: 13px; color: var(--text-dim); margin-top: 6px; }
+
+/* ─── COMPARISON TABLE ───────────────────────────────────── */
+.compare-table-wrap { overflow-x: auto; }
+.compare-table { width: 100%; border-collapse: collapse; min-width: 640px; }
+.compare-table th, .compare-table td { padding: 16px 18px; text-align: center; border-bottom: 1px solid var(--border); font-size: 14px; }
+.compare-table th:first-child, .compare-table td:first-child { text-align: left; color: var(--text-muted); }
+.compare-table thead th { font-family: var(--font-display); font-weight: 600; color: var(--text); font-size: 15px; }
+.compare-table thead th.us { color: var(--purple-l); }
+.compare-table td.us { background: rgba(139,92,246,0.06); }
+.compare-check { color: var(--green); font-weight: 700; }
+.compare-x { color: var(--text-dim); }
+
+/* ─── RESOURCES / BLOG ───────────────────────────────────── */
+.resources-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+.resource-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg);
+  padding: 28px; cursor: pointer; transition: border-color 0.2s;
+}
+.resource-card:hover { border-color: rgba(139,92,246,0.3); }
+.resource-tag { font-family: var(--font-mono); font-size: 11px; color: var(--purple-l); text-transform: uppercase; letter-spacing: 0.05em; }
+.resource-card h3 { font-family: var(--font-display); font-size: 17px; margin: 10px 0 8px; color: var(--text); }
+.resource-card p { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+.resource-card .resource-body { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
+.resource-card.open .resource-body { max-height: 400px; margin-top: 12px; }
+
+/* ─── CTA BLOCK ──────────────────────────────────────────── */
+.cta-block {
+  position: relative; width: 100%; max-width: 900px; margin: 0 auto;
+  background: linear-gradient(160deg, rgba(109,40,217,0.2), rgba(6,3,15,0.9));
+  border: 1px solid rgba(139,92,246,0.3); border-radius: 28px;
+  overflow: hidden;
+}
+.cta-inner { padding: 72px 64px; text-align: center; position: relative; z-index: 1; }
+.cta-inner h2 { font-size: 46px; color: var(--text); margin-bottom: 16px; }
+.cta-inner p { font-size: 16px; color: var(--text-muted); max-width: 520px; margin: 0 auto 32px; }
+.cta-note { font-family: var(--font-mono); font-size: 11px; color: var(--text-dim); margin-top: 14px; }
+.cta-glow {
+  position: absolute; width: 400px; height: 400px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(139,92,246,0.25), transparent 70%);
+  top: 50%; left: 50%; transform: translate(-50%,-50%);
+  pointer-events: none; z-index: 0;
+}
+
+/* ─── ABOUT ──────────────────────────────────────────────── */
+.about-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 24px; padding: 52px; max-width: 800px; margin: 0 auto;
+}
+.about-p {
+  font-size: 16px; line-height: 1.8; text-align: center;
+  max-width: 640px; margin: 0 auto 16px;
+}
+.team-row { display: flex; justify-content: center; gap: 24px; margin-top: 40px; flex-wrap: wrap; }
+.team-member {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  background: rgba(139,92,246,0.06); border: 1px solid rgba(139,92,246,0.2);
+  border-radius: 16px; padding: 24px 36px;
+}
+.tm-avatar {
+  width: 48px; height: 48px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--purple), var(--violet));
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-size: 18px; font-weight: 700; color: #fff;
+  margin-bottom: 6px;
+}
+.team-member strong { font-family: var(--font-display); font-size: 15px; color: var(--text); }
+.team-member span { font-family: var(--font-mono); font-size: 11px; color: var(--text-dim); }
+
+/* ─── FOOTER ─────────────────────────────────────────────── */
+footer { position: relative; z-index: 1; border-top: 1px solid var(--border); padding: 40px 32px; }
+.footer-inner { text-align: center; }
+.footer-brand {
+  font-family: var(--font-display); font-size: 15px; font-weight: 700;
+  letter-spacing: 3px; color: var(--text-dim); margin-bottom: 14px;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.footer-links { display: flex; gap: 24px; justify-content: center; margin-bottom: 14px; }
+.footer-links a {
+  text-decoration: none; font-family: var(--font-mono); font-size: 12px;
+  color: var(--text-dim); transition: color 0.2s;
+}
+.footer-links a:hover { color: var(--text-muted); }
+.footer-copy { font-family: var(--font-mono); font-size: 12px; color: var(--text-dim); }
+
+/* ═══════════════════════════════════════
+   DASHBOARD
+═══════════════════════════════════════ */
+#dashboard-view { display: none; min-height: 100vh; background: var(--bg); }
+
+/* Dash Nav */
+.dash-nav {
+  position: fixed; top: 0; left: 0; right: 0; height: 64px;
+  background: rgba(6,3,15,0.85); backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border); z-index: 900;
+  display: flex; align-items: center;
+}
+.dash-nav-inner {
+  width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 28px;
+  display: flex; align-items: center; gap: 8px;
+}
+.dash-logo {
+  font-family: var(--font-display); font-size: 16px; font-weight: 700;
+  letter-spacing: 3px; color: var(--text); cursor: pointer; margin-right: 24px;
+  display: flex; align-items: center; gap: 8px; flex-shrink: 0;
+}
+.dash-nav-links { display: flex; gap: 4px; flex: 1; }
+.dash-nav-link {
+  font-family: var(--font-body); color: var(--text-muted);
+  font-size: 13px; font-weight: 500; padding: 7px 14px;
+  border-radius: var(--r-pill); cursor: pointer; border: none; background: none;
+  transition: all 0.2s; display: flex; align-items: center; gap: 6px;
+}
+.dash-nav-link:hover, .dash-nav-link.active { background: rgba(139,92,246,0.12); color: var(--purple-l); }
+.plan-lock { display: inline-flex; opacity: 0.8; margin-left: 2px; }
+.plan-lock svg { width: 10px; height: 10px; }
+.upsell-card {
+  background: linear-gradient(160deg, rgba(109,40,217,0.18), rgba(13,8,32,0.9));
+  border: 1px solid rgba(139,92,246,0.3); border-radius: var(--r-xl);
+  padding: 48px 32px; text-align: center; max-width: 480px; margin: 40px auto;
+}
+.upsell-card .upsell-icon { display: flex; justify-content: center; margin-bottom: 14px; color: var(--purple-l); }
+.upsell-card .upsell-icon svg { width: 32px; height: 32px; }
+.recur-check {
+  display: flex; align-items: center; gap: 8px; font-family: var(--font-mono);
+  font-size: 12px; color: var(--text-muted); cursor: pointer; padding: 4px 2px;
+}
+.recur-check input { accent-color: var(--purple); width: 14px; height: 14px; cursor: pointer; }
+.budget-item { padding: 16px 0; border-bottom: 1px solid var(--border); }
+.budget-item:last-child { border-bottom: none; }
+.budget-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.budget-name { font-family: var(--font-display); font-size: 14px; color: var(--text); font-weight: 600; }
+.budget-nums { font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); }
+.budget-nums.over { color: var(--red); }
+.budget-track { height: 8px; background: rgba(255,255,255,0.06); border-radius: var(--r-pill); overflow: hidden; }
+.budget-fill { height: 100%; border-radius: var(--r-pill); transition: width 0.5s ease; }
+.upsell-card h3 { font-family: var(--font-display); font-size: 20px; color: var(--text); margin-bottom: 10px; }
+.upsell-card p { font-size: 14px; color: var(--text-muted); margin-bottom: 22px; line-height: 1.6; }
+.ai-nav-icon { color: var(--purple-l); }
+.dash-nav-right { margin-left: auto; display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.dash-user-pill {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r-pill); padding: 5px 14px 5px 5px;
+}
+.dup-avatar {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--purple), var(--violet));
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-size: 12px; font-weight: 700; color: #fff;
+}
+#dash-username { font-family: var(--font-body); font-size: 13px; color: var(--text-muted); }
+.dash-logout {
+  font-family: var(--font-body); background: none; border: 1px solid var(--border);
+  color: var(--text-muted); padding: 6px 14px; border-radius: var(--r-pill);
+  font-size: 12px; font-weight: 500; cursor: pointer; transition: all 0.2s;
+}
+.dash-logout:hover { border-color: var(--red); color: var(--red); }
+
+/* Dash Body & Panels */
+.dash-body { padding-top: 64px; min-height: 100vh; }
+.dash-panel { display: none; padding: 36px 32px; max-width: 1200px; margin: 0 auto; position: relative; }
+.dash-panel.active { display: block; }
+.verify-banner {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  max-width: 1200px; margin: 24px auto 0; padding: 12px 20px;
+  background: rgba(251,191,36,0.1); border: 1px solid rgba(251,191,36,0.3);
+  border-radius: var(--r-lg); font-size: 13px; color: var(--amber);
+}
+.verify-banner button {
+  background: none; border: 1px solid rgba(251,191,36,0.4); color: var(--amber);
+  border-radius: var(--r-pill); padding: 6px 14px; font-size: 12px; cursor: pointer;
+  font-family: var(--font-mono); white-space: nowrap;
+}
+.verify-banner button:hover { background: rgba(251,191,36,0.15); }
+
+/* ─── LEGAL PAGES (in-page) ──────────────────────────────── */
+.legal-wrap { max-width: 720px; margin: 0 auto; padding: 48px 24px 100px; }
+.legal-wrap h1 { font-family: var(--font-display); font-size: 32px; margin: 0 0 6px; color: var(--text); }
+.legal-updated { font-family: var(--font-mono); font-size: 12px; color: var(--text-dim); margin-bottom: 36px; }
+.legal-wrap h2 { font-family: var(--font-display); font-size: 18px; margin: 36px 0 12px; color: var(--text); }
+.legal-wrap p, .legal-wrap li { color: var(--text-muted); line-height: 1.7; font-size: 14px; }
+.legal-wrap ul { padding-left: 20px; }
+.legal-wrap li { margin-bottom: 6px; }
+.legal-wrap a { color: var(--purple-l); }
+.legal-note {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg);
+  padding: 16px 20px; font-size: 12px; color: var(--text-dim); margin-top: 44px; line-height: 1.6;
+}
+.upsell-overlay {
+  display: none; position: absolute; inset: 0;
+  background: rgba(6,3,15,0.88); backdrop-filter: blur(6px);
+  align-items: center; justify-content: center; z-index: 10; border-radius: var(--r-xl);
+}
+
+.panel-header { margin-bottom: 28px; }
+.panel-header h2 { font-family: var(--font-display); font-size: 28px; color: var(--text); margin-bottom: 4px; }
+.panel-sub { font-size: 14px; color: var(--text-muted); }
+
+/* Dash Cards */
+.dash-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 14px; margin-bottom: 24px; }
+.dash-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r-xl); padding: 22px 20px;
+  transition: border-color 0.2s;
+}
+.dash-card:hover { border-color: rgba(139,92,246,0.25); }
+.dc-label {
+  font-family: var(--font-mono); font-size: 10px; font-weight: 600;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--text-dim); margin-bottom: 10px;
+}
+.dc-val {
+  font-family: var(--font-display); font-size: 32px; font-weight: 700;
+  color: var(--text); line-height: 1;
+}
+.dc-val.green { color: var(--green); }
+.dc-val.red { color: var(--red); }
+.dc-val.purple { color: var(--purple-l); }
+.dc-val.amber { color: var(--amber); }
+.dc-sub { font-family: var(--font-mono); font-size: 11px; color: var(--text-dim); margin-top: 6px; }
+
+/* Table Card */
+.table-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r-xl); padding: 24px; margin-bottom: 18px;
+}
+.table-card.flex1 { flex: 1; margin-bottom: 0; }
+.tc-header {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 20px;
+}
+.tc-header h3 { font-family: var(--font-display); font-size: 16px; font-weight: 600; color: var(--text); }
+.tc-link {
+  font-family: var(--font-mono); font-size: 12px; color: var(--purple-l);
+  background: none; border: none; cursor: pointer; transition: color 0.2s;
+}
+.tc-link:hover { color: var(--text); }
+
+/* Data Table */
+.data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.data-table th {
+  font-family: var(--font-mono); font-size: 10px; font-weight: 600;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--text-dim); padding: 8px 14px; text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+.data-table td {
+  font-family: var(--font-body); padding: 13px 14px;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  color: var(--text-muted); vertical-align: middle;
+}
+.data-table tbody tr:last-child td { border-bottom: none; }
+.data-table tbody tr { transition: background 0.15s; }
+.data-table tbody tr:hover td { background: rgba(255,255,255,0.02); }
+
+.badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-family: var(--font-mono); font-size: 10px; font-weight: 600;
+  padding: 4px 10px; border-radius: 9999px;
+}
+.badge.inc { background: rgba(52,211,153,0.1); color: var(--green); border: 1px solid rgba(52,211,153,0.2); }
+.badge.exp { background: rgba(248,113,113,0.1); color: var(--red); border: 1px solid rgba(248,113,113,0.2); }
+.badge.inc::before { content: '↑'; }
+.badge.exp::before { content: '↓'; }
+.amt-pos { color: var(--green); font-weight: 600; font-family: var(--font-mono); font-size: 13px; }
+.amt-neg { color: var(--red); font-weight: 600; font-family: var(--font-mono); font-size: 13px; }
+.del-btn {
+  background: none; border: 1px solid transparent;
+  color: var(--text-dim); font-size: 11px; font-family: var(--font-mono);
+  cursor: pointer; padding: 4px 10px; border-radius: var(--r-md);
+  transition: all 0.2s;
+}
+.del-btn:hover { border-color: var(--red); color: var(--red); background: rgba(248,113,113,0.07); }
+.j-empty { text-align: center !important; padding: 48px 14px !important; color: var(--text-dim); font-family: var(--font-mono); font-size: 13px; }
+.empty-msg { color: var(--text-dim); font-family: var(--font-mono); font-size: 13px; padding: 24px 0; text-align: center; }
+
+/* Tracker */
+.entry-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 18px; }
+.entry-form-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r-xl); padding: 24px;
+}
+.entry-form-card.income { border-color: rgba(52,211,153,0.15); }
+.entry-form-card.expense { border-color: rgba(248,113,113,0.15); }
+.efc-header { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+.efc-icon {
+  width: 32px; height: 32px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 14px;
+}
+.efc-icon.green { background: rgba(52,211,153,0.15); color: var(--green); }
+.efc-icon.red { background: rgba(248,113,113,0.15); color: var(--red); }
+.efc-title { font-family: var(--font-display); font-size: 16px; font-weight: 600; color: var(--text); }
+.efc-fields { display: flex; flex-direction: column; gap: 10px; }
+.dash-input {
+  font-family: var(--font-body); width: 100%; padding: 11px 16px;
+  background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+  border-radius: var(--r-pill); font-size: 14px; color: var(--text); outline: none;
+  transition: all 0.2s;
+}
+.dash-input:focus { border-color: var(--purple-l); box-shadow: 0 0 0 3px rgba(139,92,246,0.1); }
+.dash-input::placeholder { color: var(--text-dim); }
+.action-btn {
+  font-family: var(--font-body); width: 100%; padding: 12px;
+  border: none; border-radius: var(--r-pill); font-size: 14px; font-weight: 600;
+  cursor: pointer; transition: all 0.2s;
+}
+.action-btn:hover { transform: translateY(-1px); opacity: 0.9; }
+.action-btn.green { background: rgba(52,211,153,0.15); color: var(--green); border: 1px solid rgba(52,211,153,0.3); }
+.action-btn.red { background: rgba(248,113,113,0.15); color: var(--red); border: 1px solid rgba(248,113,113,0.3); }
+
+/* Analytics */
+.analytics-row { display: flex; gap: 16px; margin-top: 0; }
+.a-bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.a-bar-lbl { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); width: 72px; flex-shrink: 0; }
+.a-bar-track { flex: 1; height: 7px; background: rgba(255,255,255,0.07); border-radius: 9999px; overflow: hidden; }
+.a-bar-fill { height: 100%; border-radius: 9999px; transition: width 0.8s ease; }
+.a-bar-pct { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); width: 52px; text-align: right; }
+.mini-stat {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 11px 0; border-bottom: 1px solid var(--border);
+}
+.mini-stat:last-child { border-bottom: none; }
+.mini-stat-lbl { font-family: var(--font-body); font-size: 13px; color: var(--text-muted); }
+.mini-stat-val { font-family: var(--font-display); font-size: 15px; font-weight: 600; color: var(--text); }
+
+/* Goals */
+.goal-item { margin-bottom: 22px; padding-bottom: 22px; border-bottom: 1px solid var(--border); }
+.goal-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.goal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 9px; }
+.goal-name { font-family: var(--font-display); font-size: 14px; font-weight: 600; color: var(--text); }
+.goal-pct { font-family: var(--font-mono); font-size: 13px; font-weight: 600; color: var(--purple-l); }
+.goal-prog { height: 8px; background: rgba(255,255,255,0.07); border-radius: 9999px; overflow: hidden; margin-bottom: 7px; }
+.goal-prog-fill { height: 100%; border-radius: 9999px; background: linear-gradient(90deg, var(--purple), var(--purple-l)); transition: width 0.8s ease; }
+.goal-footer { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 11px; color: var(--text-dim); }
+.add-goal-row { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+.add-goal-row .dash-input { flex: 1; min-width: 140px; }
+.add-goal-row .action-btn { flex-shrink: 0; width: auto; padding: 12px 20px; }
+
+/* AI Advisor */
+.ai-shell {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 24px; display: flex; flex-direction: column;
+  height: 600px; max-width: 860px; overflow: hidden;
+}
+.ai-messages {
+  flex: 1; overflow-y: auto; display: flex; flex-direction: column;
+  gap: 14px; padding: 24px; scroll-behavior: smooth;
+}
+.ai-messages::-webkit-scrollbar { width: 4px; }
+.ai-messages::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 4px; }
+.ai-msg {
+  display: flex; gap: 10px; max-width: 85%;
+  animation: msgIn 0.3s ease;
+}
+@keyframes msgIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.ai-msg.bot { align-self: flex-start; }
+.ai-msg.user { align-self: flex-end; flex-direction: row-reverse; }
+.ai-msg-icon {
+  width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--purple), var(--violet));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; color: #fff; margin-top: 2px;
+}
+.ai-msg-text {
+  padding: 12px 16px; border-radius: 16px;
+  font-size: 14px; line-height: 1.65; font-family: var(--font-body);
+}
+.ai-msg.bot .ai-msg-text {
+  background: rgba(139,92,246,0.1); border: 1px solid rgba(139,92,246,0.18);
+  color: var(--text); border-bottom-left-radius: 4px;
+}
+.ai-msg.user .ai-msg-text {
+  background: rgba(255,255,255,0.08); color: var(--text);
+  border-bottom-right-radius: 4px;
+}
+.ai-msg.typing .ai-msg-text {
+  color: var(--text-dim); font-style: italic;
+  background: rgba(139,92,246,0.05);
+}
+.ai-suggestions {
+  display: flex; gap: 8px; flex-wrap: wrap; padding: 0 24px 12px;
+}
+.ai-chip {
+  font-family: var(--font-mono); background: rgba(139,92,246,0.08);
+  border: 1px solid rgba(139,92,246,0.2); color: var(--text-muted);
+  font-size: 11px; padding: 6px 12px; border-radius: 9999px;
+  cursor: pointer; transition: all 0.2s;
+}
+.ai-chip:hover { background: rgba(139,92,246,0.2); color: var(--text); border-color: rgba(139,92,246,0.4); }
+.ai-input-bar {
+  display: flex; gap: 10px; padding: 16px 24px;
+  border-top: 1px solid var(--border);
+  background: rgba(255,255,255,0.02);
+}
+.ai-text-input {
+  flex: 1; font-family: var(--font-body);
+  padding: 12px 18px; background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border); border-radius: 9999px;
+  font-size: 14px; color: var(--text); outline: none; transition: all 0.2s;
+}
+.ai-text-input:focus { border-color: var(--purple-l); box-shadow: 0 0 0 3px rgba(139,92,246,0.1); }
+.ai-text-input::placeholder { color: var(--text-dim); }
+.ai-send-btn {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--purple); color: #fff;
+  font-family: var(--font-body); font-size: 14px; font-weight: 600;
+  padding: 12px 20px; border-radius: 9999px; border: none;
+  cursor: pointer; transition: all 0.2s; flex-shrink: 0;
+}
+.ai-send-btn:hover { background: var(--violet); }
+.ai-send-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ─── AUTH MODAL ─────────────────────────────────────────── */
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(6,3,15,0.85);
+  backdrop-filter: blur(12px); z-index: 1000;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; visibility: hidden; transition: all 0.3s;
+}
+.modal-overlay.open { opacity: 1; visibility: visible; }
+.modal-box {
+  background: rgba(13,8,32,0.95); border: 1px solid var(--border-2);
+  border-radius: 24px; padding: 40px; width: 100%; max-width: 420px;
+  position: relative; margin: 20px;
+  transform: translateY(16px) scale(0.98);
+  transition: transform 0.35s cubic-bezier(0.2,1,0.3,1);
+  box-shadow: 0 32px 80px rgba(0,0,0,0.6), 0 0 60px rgba(139,92,246,0.1);
+}
+.modal-overlay.open .modal-box { transform: none; }
+.modal-close {
+  position: absolute; top: 16px; right: 16px;
+  background: rgba(255,255,255,0.06); border: none;
+  color: var(--text-muted); width: 30px; height: 30px;
+  border-radius: 50%; cursor: pointer; transition: all 0.2s; font-size: 13px;
+}
+.modal-close:hover { background: rgba(255,255,255,0.12); color: var(--text); }
+.modal-tabs {
+  display: flex; gap: 4px; background: rgba(255,255,255,0.04);
+  border-radius: 9999px; padding: 4px; margin-bottom: 28px;
+}
+.modal-tab {
+  flex: 1; padding: 8px; border: none; border-radius: 9999px;
+  font-family: var(--font-body); font-size: 13px; font-weight: 600;
+  color: var(--text-muted); background: transparent; cursor: pointer;
+  transition: all 0.2s;
+}
+.modal-tab.active { background: rgba(139,92,246,0.25); color: var(--purple-l); }
+.modal-title { font-family: var(--font-display); font-size: 22px; color: var(--text); margin-bottom: 5px; }
+.modal-sub { font-size: 13px; color: var(--text-muted); margin-bottom: 24px; }
+.mf { margin-bottom: 14px; }
+.mf label { display: block; font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: 1px; color: var(--text-muted); margin-bottom: 6px; text-transform: uppercase; }
+.mf input {
+  font-family: var(--font-body); width: 100%; padding: 12px 16px;
+  background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+  border-radius: var(--r-lg); font-size: 14px; color: var(--text); outline: none;
+  transition: all 0.2s;
+}
+.mf input:focus { border-color: var(--purple-l); box-shadow: 0 0 0 3px rgba(139,92,246,0.1); }
+.mf input::placeholder { color: var(--text-dim); }
+.plan-selector { display: flex; flex-direction: column; gap: 8px; margin: 16px 0; }
+.plan-opt {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 11px 14px; border-radius: var(--r-lg); border: 1.5px solid var(--border);
+  cursor: pointer; transition: all 0.2s;
+}
+.plan-opt strong { font-family: var(--font-display); font-size: 13px; color: var(--text); }
+.plan-opt span { font-family: var(--font-mono); font-size: 11px; color: var(--text-dim); }
+.plan-opt.active { border-color: var(--purple); background: rgba(139,92,246,0.1); }
+.plan-opt.active strong { color: var(--purple-l); }
+.btn-spinner {
+  display: inline-block; width: 13px; height: 13px;
+  border: 2px solid rgba(255,255,255,0.35); border-top-color: #fff;
+  border-radius: 50%; margin-right: 6px; vertical-align: -2px;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.modal-submit {
+  width: 100%; padding: 13px; background: var(--purple);
+  color: #fff; border: none; border-radius: 9999px;
+  font-family: var(--font-body); font-size: 14px; font-weight: 600;
+  cursor: pointer; margin-top: 6px; transition: all 0.2s;
+}
+.modal-submit:hover { background: var(--violet); transform: translateY(-1px); }
+.hidden { display: none !important; }
+
+/* ─── TOAST ──────────────────────────────────────────────── */
+.toast {
+  position: fixed; bottom: 28px; left: 50%;
+  transform: translateX(-50%) translateY(16px);
+  background: rgba(13,8,32,0.95); border: 1px solid var(--border-2);
+  color: var(--text); font-family: var(--font-mono);
+  font-size: 13px; font-weight: 500; padding: 12px 24px;
+  border-radius: 9999px; box-shadow: var(--shadow-lg);
+  opacity: 0; transition: all 0.3s; z-index: 9999;
+  white-space: nowrap; pointer-events: none;
+  backdrop-filter: blur(20px);
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.toast.success { border-color: rgba(52,211,153,0.4); color: var(--green); }
+.toast.error   { border-color: rgba(248,113,113,0.4); color: var(--red); }
+.toast.warn    { border-color: rgba(251,191,36,0.4); color: var(--amber); }
+
+/* ─── SHAKE ──────────────────────────────────────────────── */
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+.shake { animation: shake 0.4s ease; }
+
+/* ─── RESPONSIVE ─────────────────────────────────────────── */
+@media (max-width: 1100px) {
+  .hero-section { grid-template-columns: 1fr; text-align: center; }
+  .hero-sub { margin: 0 auto 32px; }
+  .hero-btns { justify-content: center; }
+  .hero-note { text-align: center; }
+  .why-grid { grid-template-columns: repeat(2,1fr); }
+  .features-bento { grid-template-columns: repeat(2,1fr); }
+  .bento-lg { grid-column: span 1; }
+  .steps-track { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .step-connector { display: none; }
+  .data-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  .hero-h1 { font-size: 42px; }
+  .section-h2 { font-size: 34px; }
+  .why-grid { grid-template-columns: 1fr; }
+  .features-bento { grid-template-columns: 1fr; }
+  .pricing-grid { grid-template-columns: 1fr; }
+  .testi-grid { grid-template-columns: 1fr; }
+  .entry-cards { grid-template-columns: 1fr; }
+  .analytics-row { flex-direction: column; }
+  .stats-band { flex-direction: column; gap: 0; }
+  .stat-divider { width: 80%; height: 1px; }
+  .nav-links { display: none; }
+  .cta-inner { padding: 44px 28px; }
+  .cta-inner h2 { font-size: 32px; }
+  .dash-nav-links .dash-nav-link span:not(.ai-nav-icon) { display: none; }
+}</style>
+            </head>
+            <body>
+
+
+<!-- ═══════════ LANDING PAGE ═══════════ -->
+<div id="landing-view">
+
+<!-- Ambient background orbs -->
+<div class="ambient">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="orb orb-4"></div>
+</div>
+
+<nav id="navbar">
+  <div class="nav-container">
+    <div class="nav-brand" id="nav-logo-btn">
+      <span class="brand-icon">◈</span> LUMEX
+    </div>
+    <ul class="nav-links">
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#how-it-works">How It Works</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#resources">Resources</a></li>
+      <li><a href="#about-us">About</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="#" class="nav-login" id="login-btn">Log In</a>
+      <a href="#" class="nav-cta" id="signup-btn">Get Started →</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+<!-- ── HERO ── -->
+<section id="hero" class="section hero-section">
+  <div class="hero-content reveal visible">
+    <div class="hero-badge">
+      <span class="badge-dot"></span> Financial platform for Gen Z
+    </div>
+    <h1 class="hero-h1">
+      Master your<br><span class="gradient-text">money, master</span><br>your future.
+    </h1>
+    <p class="hero-sub">
+      Lumex is the only finance tracker built for your life — track income, crush expenses, set goals, and get AI-powered insights that actually make sense.
+    </p>
+    <div class="hero-btns">
+      <button class="btn-primary glow" id="hero-trial-btn">Start for free →</button>
+      <button class="btn-ghost" id="hero-demo-btn">See how it works</button>
+    </div>
+    <p class="hero-note">Free forever · No credit card · Cancel anytime</p>
+  </div>
+
+  <div class="hero-card-wrap reveal visible" style="transition-delay:0.15s">
+    <div class="hero-dashboard-preview">
+      <!-- Top bar -->
+      <div class="preview-bar">
+        <div class="preview-dots"><span></span><span></span><span></span></div>
+        <span class="preview-title">Lumex Dashboard</span>
+        <span class="preview-status"><span class="status-dot"></span>Live</span>
+      </div>
+      <!-- Stats row -->
+      <div class="preview-stats">
+        <div class="preview-stat">
+          <div class="ps-label">Net Balance</div>
+          <div class="ps-val green">$1,284.50</div>
+        </div>
+        <div class="preview-stat">
+          <div class="ps-label">This Month</div>
+          <div class="ps-val">$645.00</div>
+        </div>
+        <div class="preview-stat">
+          <div class="ps-label">Saved</div>
+          <div class="ps-val green">+22%</div>
+        </div>
+      </div>
+      <!-- Chart -->
+      <div class="preview-chart">
+        <svg viewBox="0 0 400 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="rgba(139,92,246,0.35)"></stop>
+              <stop offset="100%" stop-color="rgba(139,92,246,0)"></stop>
+            </linearGradient>
+          </defs>
+          <path d="M0,65 C30,60 50,45 80,40 C110,35 130,50 160,30 C190,10 220,25 260,15 C300,5 330,20 400,8 L400,80 L0,80 Z" fill="url(#chartGrad)"></path>
+          <path d="M0,65 C30,60 50,45 80,40 C110,35 130,50 160,30 C190,10 220,25 260,15 C300,5 330,20 400,8" fill="none" stroke="rgba(139,92,246,0.8)" stroke-width="2"></path>
+          <!-- Points -->
+          <circle cx="80" cy="40" r="3" fill="#8b5cf6"></circle>
+          <circle cx="160" cy="30" r="3" fill="#8b5cf6"></circle>
+          <circle cx="260" cy="15" r="3" fill="#8b5cf6"></circle>
+          <circle cx="400" cy="8" r="4" fill="#fff" stroke="#8b5cf6" stroke-width="2"></circle>
+        </svg>
+      </div>
+      <!-- Entries preview -->
+      <div class="preview-entries">
+        <div class="pe-row">
+          <div class="pe-dot green"></div>
+          <div class="pe-info">
+            <span class="pe-name">Job Pay</span>
+            <span class="pe-date">Today</span>
+          </div>
+          <span class="pe-amt green">+$120.00</span>
+        </div>
+        <div class="pe-row">
+          <div class="pe-dot red"></div>
+          <div class="pe-info">
+            <span class="pe-name">Starbucks</span>
+            <span class="pe-date">Yesterday</span>
+          </div>
+          <span class="pe-amt red">−$6.50</span>
+        </div>
+        <div class="pe-row">
+          <div class="pe-dot green"></div>
+          <div class="pe-info">
+            <span class="pe-name">Allowance</span>
+            <span class="pe-date">Jun 1</span>
+          </div>
+          <span class="pe-amt green">+$50.00</span>
+        </div>
+      </div>
+      <!-- AI badge -->
+      <div class="preview-ai">
+        <span class="ai-glyph">◈</span>
+        <span>AI insight: You're on track to save $340 this month</span>
+      </div>
+    </div>
+
+    <!-- Floating tickers -->
+    <div class="float-ticker t1">
+      <span class="ft-dot green"></span>
+      <span class="ft-label">SAVINGS</span>
+      <span class="ft-val green">+12.4%</span>
+    </div>
+    <div class="float-ticker t2">
+      <span class="ft-dot red"></span>
+      <span class="ft-label">SPENDING</span>
+      <span class="ft-val red">−3.2%</span>
+    </div>
+    <div class="float-ticker t3">
+      <span class="ft-dot purple"></span>
+      <span class="ft-label">NET WORTH</span>
+      <span class="ft-val purple">+$284</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── STATS BAND ── -->
+<section class="section compact">
+  <div class="stats-band reveal visible">
+    <div class="stat-item">
+      <div class="stat-num">2,400+</div>
+      <div class="stat-label">Students tracking</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <div class="stat-num">$1.2M</div>
+      <div class="stat-label">Total savings logged</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <div class="stat-num">94%</div>
+      <div class="stat-label">Better money habits</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <div class="stat-num">3×</div>
+      <div class="stat-label">More savings vs peers</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── WHY LUMEX ── -->
+<section id="why" class="section">
+  <div class="section-inner">
+    <div class="section-header reveal visible">
+      <div class="section-eyebrow">Why Lumex</div>
+      <h2 class="section-h2">Built for <em>your</em> world,<br>not your parents'.</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal visible" style="transition-delay:0s">
+        <div class="why-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--purple-l)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+        <h3>5-second logging</h3>
+        <p>No complicated setup. Describe it, enter the amount, done. Finance tracking for people with things to do.</p>
+      </div>
+      <div class="why-card reveal visible" style="transition-delay:0.1s">
+        <div class="why-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--purple-l)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+        <h3>No bank required</h3>
+        <p>Zero bank logins. Zero third-party sharing. Your financial data stays exactly where it belongs — with you.</p>
+      </div>
+      <div class="why-card reveal visible" style="transition-delay:0.2s">
+        <div class="why-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--purple-l)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="8" height="8" rx="1"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 1v2M12 21v2M1 12h2M21 12h2"/></svg></div>
+        <h3>AI that actually helps</h3>
+        <p>Ask real questions, get real answers based on your actual data. Like having a finance-savvy friend, 24/7.</p>
+      </div>
+      <div class="why-card reveal visible" style="transition-delay:0.3s">
+        <div class="why-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--purple-l)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div>
+        <h3>Goal-focused design</h3>
+        <p>Connect every dollar saved to something real — a MacBook, emergency fund, trip. Watch progress build daily.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FEATURES ── -->
+<section id="features" class="section">
+  <div class="section-inner">
+    <div class="section-header reveal visible">
+      <div class="section-eyebrow">Features</div>
+      <h2 class="section-h2">Everything you need.<br>Nothing you don't.</h2>
+    </div>
+    <div class="features-bento">
+      <div class="bento-card bento-lg dark reveal">
+        <div class="bento-label">Instant Tracking</div>
+        <h3>Log any entry<br>in seconds.</h3>
+        <p>No categories to configure. Built for people who hate friction.</p>
+        <div class="bento-mock">
+          <div class="mock-entry green">
+            <span class="me-dot green"></span>
+            <span class="me-label">Job Pay</span>
+            <span class="me-amt">+$120.00</span>
+          </div>
+          <div class="mock-entry red">
+            <span class="me-dot red"></span>
+            <span class="me-label">Boba Tea</span>
+            <span class="me-amt">−$7.50</span>
+          </div>
+          <div class="mock-entry green">
+            <span class="me-dot green"></span>
+            <span class="me-label">Dividends</span>
+            <span class="me-amt">+$8.40</span>
+          </div>
+          <div class="mock-balance">
+            <span>Net Balance</span>
+            <span class="green">$232.50</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bento-card bento-sm glass reveal" style="transition-delay:0.1s">
+        <div class="bento-label">Insights</div>
+        <h3>See where it all goes.</h3>
+        <div class="mini-bars">
+          <div class="mini-bar-row">
+            <span>Food</span>
+            <div class="mini-bar-track"><div class="mini-bar-fill" style="width:72%;background:#f87171"></div></div>
+            <span>72%</span>
+          </div>
+          <div class="mini-bar-row">
+            <span>Transport</span>
+            <div class="mini-bar-track"><div class="mini-bar-fill" style="width:38%;background:#fbbf24"></div></div>
+            <span>38%</span>
+          </div>
+          <div class="mini-bar-row">
+            <span>Savings</span>
+            <div class="mini-bar-track"><div class="mini-bar-fill" style="width:55%;background:#34d399"></div></div>
+            <span>55%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bento-card bento-sm purple reveal" style="transition-delay:0.15s">
+        <div class="bento-label">Goals</div>
+        <h3>Track what matters.</h3>
+        <div class="goal-preview">
+          <div class="gp-name">MacBook Pro</div>
+          <div class="gp-track"><div class="gp-fill" style="width:68%"></div></div>
+          <div class="gp-meta"><span>$884 saved</span><span>68%</span></div>
+        </div>
+      </div>
+
+      <div class="bento-card bento-lg dark reveal" style="transition-delay:0.2s">
+        <div class="bento-label">AI Advisor</div>
+        <h3>Your personal<br>finance brain.</h3>
+        <p>Ask anything about your money — get smart, data-driven answers instantly.</p>
+        <div class="bento-chat">
+          <div class="chat-msg ai">You spent 34% more on food this week — want tips to cut back?</div>
+          <div class="chat-msg user">How long to save $500?</div>
+          <div class="chat-msg ai">At your current save rate, about 6 weeks — or faster if you skip 2 coffees/week!</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── HOW IT WORKS ── -->
+<section id="how-it-works" class="section">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">The Process</div>
+      <h2 class="section-h2">Up and running in<br>under 2 minutes.</h2>
+    </div>
+    <div class="steps-track">
+      <div class="step-card reveal" style="transition-delay:0s">
+        <div class="step-num">01</div>
+        <div class="step-body">
+          <h3>Create your free account</h3>
+          <p>Sign up with name and email. No credit card. No complexity. Free trial starts instantly.</p>
+        </div>
+      </div>
+      <div class="step-connector"></div>
+      <div class="step-card reveal" style="transition-delay:0.1s">
+        <div class="step-num">02</div>
+        <div class="step-body">
+          <h3>Log income &amp; expenses</h3>
+          <p>Every time money moves, log it. Got paid? Bought lunch? 5 seconds each — no excuses.</p>
+        </div>
+      </div>
+      <div class="step-connector"></div>
+      <div class="step-card reveal" style="transition-delay:0.2s">
+        <div class="step-num">03</div>
+        <div class="step-body">
+          <h3>Review your journal</h3>
+          <p>Timestamped history of every entry. Spot patterns, catch overspending, understand your cash flow.</p>
+        </div>
+      </div>
+      <div class="step-connector"></div>
+      <div class="step-card reveal" style="transition-delay:0.3s">
+        <div class="step-num">04</div>
+        <div class="step-body">
+          <h3>Ask your AI advisor</h3>
+          <p>Get personalized insights powered by real AI. Ask anything — get smart, honest answers instantly.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TEEN DATA ── -->
+<section id="teen-data" class="section data-section">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-eyebrow" style="color:#a78bfa">The Reality Check</div>
+      <h2 class="section-h2" style="color:#fff">Where teens actually spend.</h2>
+      <p style="color:rgba(255,255,255,0.45);margin-top:8px;font-size:15px">Based on 10,000+ surveyed teens aged 13–19 (Morning Consult, 2024)</p>
+    </div>
+
+    <div class="data-grid reveal" style="transition-delay:0.1s">
+      <div class="data-fact-card" id="teen-fact-display" style="transition: opacity 0.2s, transform 0.2s;">
+        <div class="dfc-icon" id="dfc-icon-dot"></div>
+        <div class="dfc-eyebrow">Teen Average Monthly</div>
+        <div class="dfc-amount">$2,150</div>
+        <div class="dfc-desc">The average teen with a part-time job spends over $2,000 per month — with very little saved.</div>
+        <div class="dfc-source">Morning Consult Teen Finance Report, 2024</div>
+      </div>
+
+      <div class="data-bars">
+        <div class="chart-bar-item" data-pct="72" data-color="#f87171" data-label="Food &amp; Dining" data-amount="$432/mo" data-fact="72% of teen spending goes toward food. Fast food alone accounts for 38% of all teen restaurant visits.">
+          <div class="cbi-label">Food &amp; Dining</div>
+          <div class="cbi-track"><div class="cbi-fill" style="background:#f87171"></div></div>
+          <div class="cbi-meta"><span class="cbi-pct">72%</span><span class="cbi-amt">$432/mo</span></div>
+        </div>
+        <div class="chart-bar-item" data-pct="58" data-color="#fbbf24" data-label="Clothing &amp; Fashion" data-amount="$290/mo" data-fact="Clothing is the #2 teen expense. 1 in 3 teens buys clothes they rarely wear — the fast fashion trap.">
+          <div class="cbi-label">Clothing &amp; Fashion</div>
+          <div class="cbi-track"><div class="cbi-fill" style="background:#fbbf24"></div></div>
+          <div class="cbi-meta"><span class="cbi-pct">58%</span><span class="cbi-amt">$290/mo</span></div>
+        </div>
+        <div class="chart-bar-item" data-pct="45" data-color="#a78bfa" data-label="Entertainment" data-amount="$215/mo" data-fact="Streaming, gaming, concerts &amp; events: teens spend $215/mo on entertainment — most of it on impulse.">
+          <div class="cbi-label">Entertainment</div>
+          <div class="cbi-track"><div class="cbi-fill" style="background:#a78bfa"></div></div>
+          <div class="cbi-meta"><span class="cbi-pct">45%</span><span class="cbi-amt">$215/mo</span></div>
+        </div>
+        <div class="chart-bar-item" data-pct="32" data-color="#38bdf8" data-label="Tech &amp; Gadgets" data-amount="$178/mo" data-fact="Apps, accessories &amp; upgrades: teens spend nearly $178/mo on tech — often without budgeting for it.">
+          <div class="cbi-label">Tech &amp; Gadgets</div>
+          <div class="cbi-track"><div class="cbi-fill" style="background:#38bdf8"></div></div>
+          <div class="cbi-meta"><span class="cbi-pct">32%</span><span class="cbi-amt">$178/mo</span></div>
+        </div>
+        <div class="chart-bar-item" data-pct="18" data-color="#34d399" data-label="Savings" data-amount="$94/mo" data-fact="Only 18% of teen income goes to savings. Teens who track spending with an app save 3× more on average.">
+          <div class="cbi-label">Savings</div>
+          <div class="cbi-track"><div class="cbi-fill" style="background:#34d399"></div></div>
+          <div class="cbi-meta"><span class="cbi-pct">18%</span><span class="cbi-amt">$94/mo</span></div>
+        </div>
+        <p class="hover-hint">Hover a bar to see the insight</p>
+      </div>
+    </div>
+
+    <div class="data-pills reveal" style="transition-delay:0.3s">
+      <div class="data-pill"><div class="dp-num">83%</div><div class="dp-label">of teens have no monthly budget</div></div>
+      <div class="data-pill"><div class="dp-num">$47</div><div class="dp-label">average weekly impulse spend</div></div>
+      <div class="data-pill"><div class="dp-num">3×</div><div class="dp-label">more savings when tracking</div></div>
+      <div class="data-pill"><div class="dp-num">67%</div><div class="dp-label">wish they learned finance earlier</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SAVINGS CALCULATOR ── -->
+<section id="savings-calc" class="section">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">Try It Now</div>
+      <h2 class="section-h2">See what <em>consistency</em> actually does.</h2>
+    </div>
+    <div class="calc-card reveal">
+      <div class="calc-inputs">
+        <div class="calc-field">
+          <label>Save per week</label>
+          <div class="calc-input-wrap">
+            <span>$</span>
+            <input type="number" id="calc-weekly" value="25" min="1">
+          </div>
+        </div>
+        <div class="calc-field">
+          <label>Savings goal</label>
+          <div class="calc-input-wrap">
+            <span>$</span>
+            <input type="number" id="calc-target" value="1000" min="1">
+          </div>
+        </div>
+      </div>
+      <div class="calc-result">
+        <div class="calc-result-label">You'll hit your goal in</div>
+        <div class="calc-result-val" id="calc-result-time">40 weeks</div>
+        <div class="calc-result-sub" id="calc-result-date">around a specific date</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PRICING ── -->
+<section id="pricing" class="section">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">Pricing</div>
+      <h2 class="section-h2">Start free.<br>Scale when ready.</h2>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card reveal" style="transition-delay:0s">
+        <div class="pc-plan">Free</div>
+        <div class="pc-price">$0<span>/mo</span></div>
+        <p class="pc-desc">Perfect for getting started. No card needed, no time limit.</p>
+        <ul class="pc-features">
+          <li class="on">Up to 10 journal entries</li>
+          <li class="on">Income &amp; expense tracking</li>
+          <li class="on">Basic financial journal</li>
+          <li class="on">Works on all devices</li>
+          <li class="off">Spending analytics</li>
+          <li class="off">Goal tracking</li>
+          <li class="off">AI financial advisor</li>
+        </ul>
+        <button class="pc-btn outline" data-plan="free">Get Started Free</button>
+      </div>
+
+      <div class="price-card featured reveal" style="transition-delay:0.15s">
+        <div class="pc-badge">Most Popular</div>
+        <div class="pc-plan">Pro</div>
+        <div class="pc-price">$4<span>/mo</span></div>
+        <p class="pc-desc">Full visibility plus AI-powered insights that move your needle.</p>
+        <ul class="pc-features">
+          <li class="on">Unlimited journal entries</li>
+          <li class="on">Income &amp; expense tracking</li>
+          <li class="on">Full financial journal</li>
+          <li class="on">Works on all devices</li>
+          <li class="on">Spending analytics &amp; charts</li>
+          <li class="on">Goal tracking (up to 5)</li>
+          <li class="on">AI financial advisor</li>
+        </ul>
+        <button class="pc-btn primary" data-plan="pro">Start 14-Day Free Trial</button>
+        <p class="pc-fine">$4/mo after trial · Cancel anytime</p>
+      </div>
+
+      <div class="price-card reveal" style="transition-delay:0.3s">
+        <div class="pc-plan">Elite</div>
+        <div class="pc-price">$9<span>/mo</span></div>
+        <p class="pc-desc">The full Lumex experience for students going all in.</p>
+        <ul class="pc-features">
+          <li class="on">Everything in Pro</li>
+          <li class="on">Advanced analytics &amp; charts</li>
+          <li class="on">Unlimited goal tracking</li>
+          <li class="on">Priority AI advisor</li>
+          <li class="on">Export to CSV/PDF</li>
+          <li class="on">Early access to new features</li>
+          <li class="on">Priority support</li>
+        </ul>
+        <button class="pc-btn outline" data-plan="elite">Start 14-Day Free Trial</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── COMPARISON ── -->
+<section id="comparison" class="section">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">How We Stack Up</div>
+      <h2 class="section-h2">Built <em>differently</em> on purpose.</h2>
+    </div>
+    <div class="compare-table-wrap reveal">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th></th>
+            <th class="us">Lumex</th>
+            <th>Greenlight</th>
+            <th>Copper</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Free plan available</td>
+            <td class="us"><span class="compare-check">✓</span></td>
+            <td><span class="compare-x">✗</span></td>
+            <td><span class="compare-x">✗</span></td>
+          </tr>
+          <tr>
+            <td>No bank account required</td>
+            <td class="us"><span class="compare-check">✓</span></td>
+            <td><span class="compare-x">✗</span></td>
+            <td><span class="compare-x">✗</span></td>
+          </tr>
+          <tr>
+            <td>AI advisor built on your real data</td>
+            <td class="us"><span class="compare-check">✓</span></td>
+            <td><span class="compare-x">✗</span></td>
+            <td><span class="compare-x">✗</span></td>
+          </tr>
+          <tr>
+            <td>Goal-based savings tracking</td>
+            <td class="us"><span class="compare-check">✓</span></td>
+            <td><span class="compare-check">✓</span></td>
+            <td><span class="compare-check">✓</span></td>
+          </tr>
+          <tr>
+            <td>Monthly category budgets</td>
+            <td class="us"><span class="compare-check">✓</span></td>
+            <td><span class="compare-check">✓</span></td>
+            <td><span class="compare-x">✗</span></td>
+          </tr>
+          <tr>
+            <td>Built specifically for students</td>
+            <td class="us"><span class="compare-check">✓</span></td>
+            <td><span class="compare-x">✗</span></td>
+            <td><span class="compare-check">✓</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="text-align:center;font-size:12px;color:var(--text-dim);margin-top:16px;font-family:var(--font-mono)">Feature comparisons based on publicly available plan information and may change over time.</p>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ── -->
+<section id="testimonials" class="section">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">Real Students</div>
+      <h2 class="section-h2">Built for people like you.</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal" style="transition-delay:0s">
+        <div class="testi-stars">★★★★★</div>
+        <p>"I never realized how much I was spending on food until Lumex showed me. Saved $200 in one month just by being aware."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">MR</div>
+          <div>
+            <div class="testi-name">Maya R.</div>
+            <div class="testi-meta">Grade 11 · NYC</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal" style="transition-delay:0.15s">
+        <div class="testi-stars">★★★★★</div>
+        <p>"As a freelancer with inconsistent pay, Lumex helped me finally see my actual cash flow. I feel in control for the first time."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">KT</div>
+          <div>
+            <div class="testi-name">Kai T.</div>
+            <div class="testi-meta">Grade 12 · LA</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal" style="transition-delay:0.3s">
+        <div class="testi-stars">★★★★★</div>
+        <p>"The AI advisor is wild. I asked how long to save for my MacBook and it told me exactly — based on my actual spending habits."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">SL</div>
+          <div>
+            <div class="testi-name">Sofia L.</div>
+            <div class="testi-meta">First year college · Miami</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FAQ ── -->
+<section id="faq" class="section">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">FAQ</div>
+      <h2 class="section-h2">Questions? <em>Answers.</em></h2>
+    </div>
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <button class="faq-q">
+          <span>Is Lumex actually free?</span>
+          <span class="faq-chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="faq-a"><p>Yes — the Free plan is free forever, no credit card required. It includes up to 10 journal entries so you can try the core tracker. Pro and Elite unlock unlimited entries, analytics, goals, and the AI advisor.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          <span>Do I need to connect my bank account?</span>
+          <span class="faq-chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="faq-a"><p>No. Lumex is manual-entry by design — no bank logins, no third-party data sharing. You log what you earn and spend yourself, which keeps things simple and keeps your data with you.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          <span>Is my financial data private?</span>
+          <span class="faq-chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="faq-a"><p>Your entries are stored on your own device. We don't sell your data or share it with advertisers. If you use the AI advisor, your financial summary is sent securely to generate a response and isn't stored beyond that.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          <span>Can I cancel my Pro or Elite plan anytime?</span>
+          <span class="faq-chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="faq-a"><p>Yes, anytime — no lock-in contracts. You'll keep access through the end of your current billing period, then automatically drop to the Free plan.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          <span>What makes the AI advisor different from a generic chatbot?</span>
+          <span class="faq-chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="faq-a"><p>It reads your actual income, expenses, and goals before answering — so advice is based on your real numbers, not generic tips. It's built specifically for the way students and young adults earn and spend.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          <span>Does Lumex work on mobile?</span>
+          <span class="faq-chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="faq-a"><p>Yes — Lumex runs in any modern mobile browser, no app download needed. The dashboard adapts to your screen size automatically.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── RESOURCES ── -->
+<section id="resources" class="section">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">Learn</div>
+      <h2 class="section-h2">Money basics, <em>explained simply.</em></h2>
+    </div>
+    <div class="resources-grid reveal">
+      <div class="resource-card">
+        <div class="resource-tag">First Job</div>
+        <h3>What actually happens to your paycheck</h3>
+        <p>Click to expand →</p>
+        <div class="resource-body">
+          <p>When you get your first job, your paycheck is smaller than your hourly rate times your hours — taxes get taken out before it ever reaches you. Federal income tax, Social Security, and Medicare are the big ones. Most states take a cut too. Understanding your pay stub (gross pay, deductions, net pay) means fewer surprises and better planning around what you actually have to spend.</p>
+        </div>
+      </div>
+      <div class="resource-card">
+        <div class="resource-tag">Credit</div>
+        <h3>Building credit before you turn 18</h3>
+        <p>Click to expand →</p>
+        <div class="resource-body">
+          <p>Credit history takes years to build, so starting early matters. Options include becoming an authorized user on a parent's card, a secured credit card once you turn 18, or a credit-builder loan. The habits matter more than the product: pay on time, every time, and keep balances low relative to your limit. A good score now saves real money later on car loans, apartments, and insurance rates.</p>
+        </div>
+      </div>
+      <div class="resource-card">
+        <div class="resource-tag">Saving</div>
+        <h3>The 50/30/20 rule, adapted for students</h3>
+        <p>Click to expand →</p>
+        <div class="resource-body">
+          <p>The classic version splits income into 50% needs, 30% wants, 20% savings — but most students don't have "needs" like rent yet. A more realistic student version: 60% spending money, 20% short-term savings (things you want in months), 20% long-term savings (things you want in years). The exact split matters less than picking one and tracking it consistently.</p>
+        </div>
+      </div>
+      <div class="resource-card">
+        <div class="resource-tag">Investing</div>
+        <h3>Why starting small still matters</h3>
+        <p>Click to expand →</p>
+        <div class="resource-body">
+          <p>Compound growth rewards time more than amount. Money invested at 18 has decades longer to grow than the same amount invested at 30, even if the 30-year-old invests more per month. You don't need much to start — the habit of investing something consistently, even $20/month, teaches the mechanics before the stakes get higher.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ── -->
+<section class="section compact">
+  <div class="cta-block reveal">
+    <div class="cta-inner">
+      <h2>Your financial future<br>starts today.</h2>
+      <p>Join 2,400+ students already building real financial independence with Lumex — and AI in their corner.</p>
+      <button id="cta-signup-btn" class="btn-primary glow large">Create Free Account →</button>
+      <p class="cta-note">Free forever · No credit card · Setup in 60 seconds</p>
+    </div>
+    <div class="cta-glow"></div>
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section id="about-us" class="section">
+  <div class="section-inner">
+    <div class="about-card reveal">
+      <div class="section-eyebrow" style="text-align:center">Our Story</div>
+      <h2 style="font-size:34px;text-align:center;margin-bottom:20px">Built by teens, for teens.</h2>
+      <p class="about-p">Lumex was founded by a team of 16-year-old developers who realized most finance apps are too complicated for student life. We sat through personal finance classes that taught us nothing practical. We downloaded apps that felt like doing taxes. So we built our own.</p>
+      <p class="about-p">Our platform is focused on <strong>Financial Sustainability</strong> — it's not about how much you earn, but how well you manage it. Every feature solves a real problem we experienced. No bloat, no complexity — just a clean, fast tool that helps you grow.</p>
+      <div class="team-row">
+        <div class="team-member">
+          <div class="tm-avatar">J</div>
+          <strong>Justyn</strong>
+          <span>Lead Developer</span>
+        </div>
+        <div class="team-member">
+          <div class="tm-avatar">A</div>
+          <strong>Alex</strong>
+          <span>Fintech Strategist</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand"><span class="brand-icon">◈</span> LUMEX</div>
+    <div class="footer-links">
+      <a href="#" onclick="showLegal('privacy'); return false;">Privacy</a>
+      <a href="#" onclick="showLegal('terms'); return false;">Terms</a>
+      <a href="mailto:support@example.com">Contact</a>
+    </div>
+    <p class="footer-copy">© 2025 Lumex. Built by teens, for teens.</p>
+  </div>
+</footer>
+
+</div><!-- /landing-view -->
+
+
+<!-- ═══════════ DASHBOARD ═══════════ -->
+<div id="dashboard-view">
+
+  <nav class="dash-nav">
+    <div class="dash-nav-inner">
+      <div class="dash-logo" id="dash-logo-btn"><span class="brand-icon">◈</span> LUMEX</div>
+      <div class="dash-nav-links">
+        <button class="dash-nav-link active" data-panel="overview">Overview</button>
+        <button class="dash-nav-link" data-panel="tracker">Tracker</button>
+        <button class="dash-nav-link" data-panel="analytics">Analytics <span class="plan-lock" id="lock-analytics" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span></button>
+        <button class="dash-nav-link" data-panel="goals">Goals <span class="plan-lock" id="lock-goals" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span></button>
+        <button class="dash-nav-link" data-panel="budgets">Budgets <span class="plan-lock" id="lock-budgets" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span></button>
+        <button class="dash-nav-link" data-panel="ai">
+          <span class="ai-nav-icon">◈</span> AI Advisor <span class="plan-lock" id="lock-ai" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+        </button>
+      </div>
+      <div class="dash-nav-right">
+        <div class="dash-user-pill">
+          <div class="dup-avatar" id="dash-avatar">U</div>
+          <span id="dash-username"></span>
+        </div>
+        <button class="dash-logout" id="dash-logout">Log Out</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="dash-body">
+
+    <div class="verify-banner" id="verify-banner" style="display:none">
+      <span>Verify your email to keep your data backed up across devices.</span>
+      <button id="resend-verify-btn">Resend email</button>
+    </div>
+
+    <!-- OVERVIEW -->
+    <div class="dash-panel active" id="panel-overview">
+      <div class="panel-header">
+        <div>
+          <h2>Good <span id="greeting-time">morning</span>, <span id="dash-name-display"></span></h2>
+          <p class="panel-sub">Here's your financial snapshot.</p>
+        </div>
+      </div>
+      <div class="dash-cards">
+        <div class="dash-card">
+          <div class="dc-label">Total Income</div>
+          <div class="dc-val green" id="ov-income">$0.00</div>
+          <div class="dc-sub">All time</div>
+        </div>
+        <div class="dash-card">
+          <div class="dc-label">Total Expenses</div>
+          <div class="dc-val red" id="ov-expense">$0.00</div>
+          <div class="dc-sub">All time</div>
+        </div>
+        <div class="dash-card">
+          <div class="dc-label">Net Balance</div>
+          <div class="dc-val" id="ov-net">$0.00</div>
+          <div class="dc-sub">Income − Expenses</div>
+        </div>
+        <div class="dash-card">
+          <div class="dc-label">Total Entries</div>
+          <div class="dc-val purple" id="ov-entries">0</div>
+          <div class="dc-sub">Journal entries</div>
+        </div>
+        <div class="dash-card">
+          <div class="dc-label">Logging Streak</div>
+          <div class="dc-val amber" id="ov-streak">0 days</div>
+          <div class="dc-sub" id="ov-streak-sub">Log today to start one!</div>
+        </div>
+      </div>
+      <div class="table-card">
+        <div class="tc-header"><h3>Net Worth Over Time</h3></div>
+        <div id="networth-chart" style="padding: 8px 4px 4px;"></div>
+      </div>
+      <div class="table-card">
+        <div class="tc-header">
+          <h3>Recent Activity</h3>
+          <button class="tc-link" onclick="switchPanel('tracker')">View All →</button>
+        </div>
+        <table class="data-table">
+          <thead><tr><th>Date</th><th>Description</th><th>Type</th><th>Amount</th><th></th></tr></thead>
+          <tbody id="recent-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TRACKER -->
+    <div class="dash-panel" id="panel-tracker">
+      <div class="panel-header">
+        <div>
+          <h2>Log Entry</h2>
+          <p class="panel-sub">Record your income and expenses instantly.</p>
+        </div>
+      </div>
+      <div class="entry-cards">
+        <div class="entry-form-card income">
+          <div class="efc-header">
+            <div class="efc-icon green">↑</div>
+            <div class="efc-title">Add Income</div>
+          </div>
+          <div class="efc-fields">
+            <input class="dash-input" id="inc-desc" placeholder="Source (Job, Allowance, Dividends...)">
+            <input class="dash-input" id="inc-amt" type="number" placeholder="Amount ($)" min="0">
+            <label class="recur-check"><input type="checkbox" id="inc-recur"> Repeat monthly</label>
+            <button class="action-btn green" id="add-inc-btn">+ Add Income</button>
+          </div>
+        </div>
+        <div class="entry-form-card expense">
+          <div class="efc-header">
+            <div class="efc-icon red">↓</div>
+            <div class="efc-title">Add Expense</div>
+          </div>
+          <div class="efc-fields">
+            <input class="dash-input" id="exp-desc" placeholder="Description (Boba, Rent, Clothes...)">
+            <input class="dash-input" id="exp-amt" type="number" placeholder="Amount ($)" min="0">
+            <label class="recur-check"><input type="checkbox" id="exp-recur"> Repeat monthly</label>
+            <label class="recur-check"><input type="checkbox" id="exp-split"> Split with a friend</label>
+            <input class="dash-input" id="exp-split-pct" type="number" placeholder="Your share (%)" min="1" max="100" value="50" style="display:none">
+            <button class="action-btn red" id="add-exp-btn">− Add Expense</button>
+          </div>
+        </div>
+      </div>
+      <div class="table-card" id="recurring-card" style="display:none">
+        <div class="tc-header"><h3>Recurring Entries</h3></div>
+        <table class="data-table">
+          <thead><tr><th>Description</th><th>Type</th><th>Amount</th><th>Next Date</th><th>Action</th></tr></thead>
+          <tbody id="recurring-body"></tbody>
+        </table>
+      </div>
+      <div class="table-card">
+        <div class="tc-header">
+          <h3>Financial Journal</h3>
+          <div style="display:flex;gap:14px;align-items:center">
+            <button class="tc-link" id="export-json-btn">Backup JSON ↓</button>
+            <label class="tc-link" style="cursor:pointer">Restore JSON ↑<input type="file" id="import-json-input" accept="application/json" style="display:none"></label>
+            <button class="tc-link" id="export-csv-btn">Export CSV ↓</button>
+          </div>
+        </div>
+        <table class="data-table">
+          <thead><tr><th>Date</th><th>Description</th><th>Type</th><th>Amount</th><th>Action</th></tr></thead>
+          <tbody id="journal-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ANALYTICS -->
+    <div class="dash-panel" id="panel-analytics">
+      <div class="panel-header">
+        <div>
+          <h2>Analytics</h2>
+          <p class="panel-sub">Understand your spending patterns.</p>
+        </div>
+      </div>
+      <div class="dash-cards">
+        <div class="dash-card"><div class="dc-label">Avg. Daily Spend</div><div class="dc-val red" id="avg-daily">$0.00</div></div>
+        <div class="dash-card"><div class="dc-label">Savings Rate</div><div class="dc-val green" id="savings-rate">0%</div></div>
+        <div class="dash-card"><div class="dc-label">Largest Expense</div><div class="dc-val" id="biggest-exp" style="font-size:16px;margin-top:6px">—</div></div>
+        <div class="dash-card"><div class="dc-label">Income Sources</div><div class="dc-val purple" id="inc-sources">0</div></div>
+      </div>
+      <div class="analytics-row">
+        <div class="table-card flex1">
+          <div class="tc-header"><h3>Expense Breakdown</h3></div>
+          <div id="expense-bars" style="padding:4px 0"><p class="empty-msg">No expenses yet.</p></div>
+        </div>
+        <div class="table-card flex1">
+          <div class="tc-header"><h3>Financial Summary</h3></div>
+          <div id="summary-stats"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GOALS -->
+    <div class="dash-panel" id="panel-goals">
+      <div class="panel-header">
+        <div>
+          <h2>Savings Goals</h2>
+          <p class="panel-sub">Set targets. Track progress. Celebrate wins.</p>
+        </div>
+      </div>
+      <div class="table-card">
+        <div class="tc-header"><h3>Your Goals</h3></div>
+        <div id="goals-list"><p class="empty-msg">No goals yet — add one below!</p></div>
+        <div class="add-goal-row">
+          <input class="dash-input" id="goal-name" placeholder="Goal name (e.g. MacBook Pro)">
+          <input class="dash-input" id="goal-target" type="number" placeholder="Target ($)">
+          <button class="action-btn green" id="add-goal-btn">Add Goal</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- BUDGETS -->
+    <div class="dash-panel" id="panel-budgets">
+      <div class="panel-header">
+        <div>
+          <h2>Monthly Budgets</h2>
+          <p class="panel-sub">Set a spending cap per category and track it in real time.</p>
+        </div>
+      </div>
+      <div class="table-card">
+        <div class="tc-header"><h3>Your Budgets</h3></div>
+        <div id="budgets-list"><p class="empty-msg">No budgets yet — add one below!</p></div>
+        <div class="add-goal-row">
+          <select class="dash-input" id="budget-cat">
+            <option value="Food">Food</option>
+            <option value="Transport">Transport</option>
+            <option value="Shopping">Shopping</option>
+            <option value="Entertainment">Entertainment</option>
+            <option value="Other">Other</option>
+          </select>
+          <input class="dash-input" id="budget-amt" type="number" placeholder="Monthly limit ($)">
+          <button class="action-btn green" id="add-budget-btn">Add Budget</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI ADVISOR -->
+    <div class="dash-panel" id="panel-ai">
+      <div class="panel-header">
+        <div>
+          <h2><span class="brand-icon">◈</span> AI Advisor</h2>
+          <p class="panel-sub">Powered by Claude · Analyzes your real financial data</p>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center">
+          <select class="dash-input" id="ai-tone-select" style="width:auto;padding:8px 12px;font-size:12px">
+            <option value="friend">Tone: Friendly</option>
+            <option value="hype">Tone: Hype friend</option>
+            <option value="direct">Tone: No-nonsense</option>
+          </select>
+          <button class="action-btn green" id="ai-digest-btn" style="white-space:nowrap">Weekly Digest</button>
+        </div>
+      </div>
+      <div class="ai-shell">
+        <div class="ai-messages" id="ai-messages">
+          <div class="ai-msg bot">
+            <div class="ai-msg-icon">◈</div>
+            <div class="ai-msg-text">Hey! I'm your Lumex AI advisor. I can analyze your spending, help you reach your goals, and answer any finance questions. What would you like to know?</div>
+          </div>
+        </div>
+        <div class="ai-suggestions" id="ai-chips">
+          <button class="ai-chip" data-q="Am I spending too much?">Am I spending too much?</button>
+          <button class="ai-chip" data-q="How can I save more money?">How can I save more?</button>
+          <button class="ai-chip" data-q="What's my savings rate?">My savings rate?</button>
+          <button class="ai-chip" data-q="Give me a specific tip to improve my finances">Give me a tip</button>
+          <button class="ai-chip" data-q="Analyze my spending patterns">Analyze my patterns</button>
+        </div>
+        <div class="ai-input-bar">
+          <input class="ai-text-input" id="ai-input" placeholder="Ask anything about your finances...">
+          <button class="ai-send-btn" id="ai-send">
+            <span>Send</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8L14 8M14 8L9 3M14 8L9 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /dash-body -->
+</div><!-- /dashboard-view -->
+
+<!-- AUTH MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal-box">
+    <button class="modal-close" id="modal-close">✕</button>
+    <div class="modal-tabs">
+      <button class="modal-tab active" data-tab="signup">Sign Up</button>
+      <button class="modal-tab" data-tab="login">Log In</button>
+    </div>
+
+    <div id="tab-signup">
+      <h3 class="modal-title">Create your account</h3>
+      <p class="modal-sub">Free trial starts instantly — no card needed.</p>
+      <div class="mf"><label>Full Name</label><input id="m-name" type="text" placeholder="Alex Johnson"></div>
+      <div class="mf"><label>Email</label><input id="m-email" type="email" placeholder="alex@email.com"></div>
+      <div class="mf"><label>Password</label><input id="m-pass" type="password" placeholder="Min. 8 characters"></div>
+      <div class="plan-selector">
+        <div class="plan-opt active" data-plan="free"><strong>Free</strong><span>10 entries · $0/mo</span></div>
+        <div class="plan-opt" data-plan="pro"><strong>Pro Trial</strong><span>14 days free · $4/mo</span></div>
+        <div class="plan-opt" data-plan="elite"><strong>Elite Trial</strong><span>14 days free · $9/mo</span></div>
+      </div>
+      <button class="modal-submit" id="do-signup">Create Account →</button>
+      <p style="text-align:center;font-size:11px;color:var(--text-dim);margin-top:12px;font-family:var(--font-mono)">By signing up, you agree to our <a href="#" onclick="showLegal('terms'); return false;" style="color:var(--purple-l)">Terms</a> and <a href="#" onclick="showLegal('privacy'); return false;" style="color:var(--purple-l)">Privacy Policy</a>.</p>
+    </div>
+
+    <div id="tab-login" class="hidden">
+      <h3 class="modal-title">Welcome back</h3>
+      <p class="modal-sub">Log in to access your dashboard.</p>
+      <div class="mf"><label>Email</label><input id="l-email" type="email" placeholder="alex@email.com"></div>
+      <div class="mf"><label>Password</label><input id="l-pass" type="password" placeholder="Your password"></div>
+      <button class="modal-submit" id="do-login">Log In →</button>
+    </div>
+  </div>
+</div>
+
+<!-- UPGRADE / CHECKOUT MODAL (demo only — no real card is ever charged) -->
+<div class="modal-overlay" id="upgrade-modal">
+  <div class="modal-box">
+    <button class="modal-close" id="upgrade-modal-close">✕</button>
+    <h3 class="modal-title">Upgrade your plan</h3>
+    <p class="modal-sub" id="upgrade-modal-sub">Unlock unlimited entries, analytics, and more.</p>
+
+    <div class="plan-selector" id="upgrade-plan-selector">
+      <div class="plan-opt" data-plan="pro"><strong>Pro</strong><span>$4/mo</span></div>
+      <div class="plan-opt" data-plan="elite"><strong>Elite</strong><span>$9/mo</span></div>
+    </div>
+
+    <div class="mf"><label>Name on card</label><input id="cc-name" type="text" placeholder="Alex Johnson"></div>
+    <div class="mf"><label>Card number</label><input id="cc-number" type="text" placeholder="4242 4242 4242 4242" maxlength="19" inputmode="numeric"></div>
+    <div style="display:flex; gap:12px;">
+      <div class="mf" style="flex:1"><label>Expiry</label><input id="cc-expiry" type="text" placeholder="MM/YY" maxlength="5" inputmode="numeric"></div>
+      <div class="mf" style="flex:1"><label>CVC</label><input id="cc-cvc" type="text" placeholder="123" maxlength="4" inputmode="numeric"></div>
+    </div>
+
+    <button class="modal-submit" id="do-upgrade"><span id="upgrade-btn-text">Subscribe →</span></button>
+    <p style="text-align:center;font-size:11px;color:var(--text-dim);margin-top:12px;font-family:var(--font-mono)">🔒 Demo checkout — no real card is charged.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- ── LEGAL PAGES (in-page, no separate files needed) ── -->
+<div id="legal-view" style="display:none">
+  <nav class="dash-nav">
+    <div class="dash-nav-inner">
+      <div class="dash-logo" id="legal-logo-btn"><span class="brand-icon">◈</span> LUMEX</div>
+      <button class="dash-logout" id="legal-back-btn">← Back</button>
+    </div>
+  </nav>
+  <div class="legal-wrap">
+    <div id="legal-privacy" style="display:none">
+      <h1>Privacy Policy</h1>
+      <div class="legal-updated">Last updated: July 2026</div>
+
+      <p>This policy explains what information Lumex collects, how it's used, and the choices you have. We built Lumex to be simple about money — this policy is written to be just as simple about data.</p>
+
+      <h2>What we collect</h2>
+      <ul>
+        <li><strong>Account info:</strong> name, email address, and a securely hashed password (we never store your actual password — only a one-way hash).</li>
+        <li><strong>Financial entries you log:</strong> income/expense descriptions, amounts, dates, budgets, and goals. This is entered by you — Lumex never connects to a bank account or pulls data automatically.</li>
+        <li><strong>AI Advisor conversations:</strong> when you message the AI Advisor, a summary of your financial data and your message are sent to our AI provider (Anthropic) to generate a response. This is not stored by Lumex beyond what's needed to answer, and is not used to train AI models.</li>
+        <li><strong>Basic technical data:</strong> IP address and request timestamps, used only for rate-limiting and security (e.g., stopping abuse of the login form), not for tracking or advertising.</li>
+      </ul>
+
+      <h2>What we don't do</h2>
+      <ul>
+        <li>We don't sell your data to anyone.</li>
+        <li>We don't share your financial data with advertisers.</li>
+        <li>We don't connect to your bank or require banking credentials.</li>
+        <li>We don't use your entries to train AI models.</li>
+      </ul>
+
+      <h2>How your data is stored</h2>
+      <p>Your account and financial data are stored in our database, associated only with your account. Passwords are hashed with bcrypt, a one-way hashing algorithm — we cannot see or recover your actual password. If you use Lumex without an account (offline/local mode), your data instead stays only in your browser's local storage and is never sent to our servers.</p>
+
+      <h2>Your choices</h2>
+      <ul>
+        <li>You can export a full backup of your data (JSON) at any time from the Tracker panel.</li>
+        <li>You can delete individual entries, goals, or budgets at any time from the dashboard.</li>
+        <li>You can request full account deletion by contacting us — see below.</li>
+      </ul>
+
+      <h2>Children's privacy</h2>
+      <p>Lumex is built with students in mind, including teens. We don't knowingly collect more information than is needed to provide the service, and we don't use student data for advertising. If you're a parent with questions about your teen's account, contact us using the details below.</p>
+
+      <h2>Changes to this policy</h2>
+      <p>If this policy changes in a meaningful way, we'll update the date at the top of this page. Continued use of Lumex after a change means you accept the updated policy.</p>
+
+      <h2>Contact</h2>
+      <p>Questions about this policy or your data? Reach out at <a href="mailto:privacy@example.com">privacy@example.com</a>.</p>
+
+      <div class="legal-note">This is a template privacy policy generated for the Lumex demo project. Before using this with real users, have it reviewed by a lawyer familiar with your jurisdiction and update the contact email to a real address you monitor.</div>
+    </div>
+
+    <div id="legal-terms" style="display:none">
+      <h1>Terms of Service</h1>
+      <div class="legal-updated">Last updated: July 2026</div>
+
+      <p>These terms govern your use of Lumex. By creating an account or using Lumex, you agree to them.</p>
+
+      <h2>What Lumex is — and isn't</h2>
+      <p>Lumex is a personal finance tracking and education tool. It helps you log income and expenses, set budgets and goals, and get AI-generated suggestions based on your own data. <strong>Lumex is not a bank, is not a registered financial advisor, and does not provide professional financial, tax, or legal advice.</strong> The AI Advisor's suggestions are informational only and shouldn't be treated as a substitute for advice from a qualified professional.</p>
+
+      <h2>Accounts</h2>
+      <ul>
+        <li>You're responsible for keeping your login credentials secure.</li>
+        <li>You must provide accurate information when creating an account.</li>
+        <li>You're responsible for the data you enter — Lumex doesn't verify the accuracy of your income/expense entries.</li>
+        <li>You may delete your account at any time by contacting us.</li>
+      </ul>
+
+      <h2>Plans and billing</h2>
+      <ul>
+        <li>The Free plan is free indefinitely, with the limits described on the Pricing page.</li>
+        <li>Pro and Elite are paid plans; pricing is shown at signup and may change with notice.</li>
+        <li>You can cancel a paid plan at any time; you'll keep access through the end of the current billing period.</li>
+        <li>No refunds are provided for partial billing periods unless required by law.</li>
+      </ul>
+
+      <h2>Acceptable use</h2>
+      <p>You agree not to:</p>
+      <ul>
+        <li>Use Lumex for anything illegal or to misrepresent your identity.</li>
+        <li>Attempt to access another user's account or data without authorization.</li>
+        <li>Abuse the AI Advisor to generate harmful, illegal, or abusive content.</li>
+        <li>Attempt to disrupt, overload, or reverse-engineer the service.</li>
+      </ul>
+
+      <h2>AI Advisor</h2>
+      <p>The AI Advisor generates responses using a third-party AI provider (Anthropic's Claude), informed by a summary of the financial data you've entered. Responses are generated automatically and may occasionally be inaccurate or generic — always use your own judgment, especially for significant financial decisions.</p>
+
+      <h2>Disclaimer of warranties</h2>
+      <p>Lumex is provided "as is," without warranties of any kind, express or implied. We don't guarantee the service will be uninterrupted, error-free, or perfectly accurate.</p>
+
+      <h2>Limitation of liability</h2>
+      <p>To the fullest extent permitted by law, Lumex and its creators aren't liable for indirect, incidental, or consequential damages arising from your use of the service, including financial decisions made based on information or suggestions provided within it.</p>
+
+      <h2>Changes to these terms</h2>
+      <p>We may update these terms from time to time. Continued use of Lumex after changes take effect means you accept the updated terms.</p>
+
+      <h2>Contact</h2>
+      <p>Questions about these terms? Reach out at <a href="mailto:support@example.com">support@example.com</a>.</p>
+
+      <div class="legal-note">This is a template terms-of-service document generated for the Lumex demo project — not legal advice. Before using this with real users (especially minors, and especially anything resembling financial services), have it reviewed by a lawyer familiar with your jurisdiction and update the contact email to a real address you monitor.</div>
+    </div>
+  </div>
+</div>
+
+                <script>/* ═══════════════════════════════════════════════════
+   LUMEX — script.js (Revamped)
+═══════════════════════════════════════════════════ */
+
+/* ── STATE ─────────────────────────────────────── */
+let entries   = JSON.parse(localStorage.getItem('lx-entries')   || '[]');
+let goals     = JSON.parse(localStorage.getItem('lx-goals')     || '[]');
+let budgets   = JSON.parse(localStorage.getItem('lx-budgets')   || '[]');
+let recurring = JSON.parse(localStorage.getItem('lx-recurring') || '[]');
+let user      = JSON.parse(localStorage.getItem('lx-user')      || 'null');
+let token     = localStorage.getItem('lx-token') || null;
+let aiTone    = localStorage.getItem('lx-ai-tone') || 'friend';
+let aiHistory = []; // track conversation for multi-turn AI
+
+/* ── EXPENSE CATEGORIES (shared) ──────────────────── */
+const EXPENSE_CATS = {
+  Food:          ['food','lunch','dinner','breakfast','boba','coffee','snack','eat','restaurant','grocery','doordash','ubereats'],
+  Transport:     ['uber','lyft','bus','train','transit','gas','fuel','metro','subway'],
+  Shopping:      ['shop','clothes','amazon','online','store','buy','purchase','mall'],
+  Entertainment: ['movie','game','spotify','netflix','fun','concert','party','hulu','disney'],
+};
+function categorize(desc) {
+  const d = desc.toLowerCase();
+  for (const [cat, kws] of Object.entries(EXPENSE_CATS)) {
+    if (kws.some(k => d.includes(k))) return cat;
+  }
+  return 'Other';
+}
+
+/* ── HELPERS ─────────────────────────────────────── */
+function fmt(n) {
+  return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(n);
+}
+function fmtDate(iso) {
+  return new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+}
+function esc(s) {
+  const d = document.createElement('div');
+  d.textContent = s;
+  return d.innerHTML;
+}
+
+/* ── TOAST ─────────────────────────────────────── */
+function toast(msg, type = '') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = `toast ${type} show`;
+  clearTimeout(t._t);
+  t._t = setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+/* ── SHAKE ─────────────────────────────────────── */
+function shake(el) {
+  if (!el) return;
+  el.classList.remove('shake');
+  void el.offsetWidth;
+  el.classList.add('shake');
+  el.addEventListener('animationend', () => el.classList.remove('shake'), { once: true });
+}
+
+/* ── GREETING ──────────────────────────────────── */
+function setGreeting() {
+  const h = new Date().getHours();
+  const el = document.getElementById('greeting-time');
+  if (el) el.textContent = h < 12 ? 'morning' : h < 17 ? 'afternoon' : 'evening';
+}
+
+/* ── 1. SCROLL REVEAL ──────────────────────────── */
+const revealObserver = new IntersectionObserver((items) => {
+  items.forEach(item => {
+    if (item.isIntersecting) {
+      item.target.classList.add('visible');
+      revealObserver.unobserve(item.target);
+    }
+  });
+}, { threshold: 0.08 });
+
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+/* ── 2. ACTIVE NAV LINKS ─────────────────────────── */
+const navObs = new IntersectionObserver((items) => {
+  items.forEach(item => {
+    if (item.isIntersecting) {
+      document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+      const match = document.querySelector(`.nav-links a[href="#${item.target.id}"]`);
+      if (match) match.classList.add('active');
+    }
+  });
+}, { rootMargin: '-30% 0px -60% 0px' });
+document.querySelectorAll('section[id]').forEach(s => navObs.observe(s));
+
+/* ── 3. MODAL ─────────────────────────────────── */
+const modal = document.getElementById('modal');
+
+function openModal(tab = 'signup') {
+  modal.classList.add('open');
+  switchTab(tab);
+}
+function closeModal() { modal.classList.remove('open'); }
+
+document.getElementById('modal-close').onclick = closeModal;
+modal.onclick = e => { if (e.target === modal) closeModal(); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+document.querySelectorAll('.modal-tab').forEach(t => {
+  t.onclick = () => switchTab(t.dataset.tab);
+});
+
+function switchTab(tab) {
+  document.querySelectorAll('.modal-tab').forEach(t =>
+    t.classList.toggle('active', t.dataset.tab === tab));
+  document.getElementById('tab-signup').classList.toggle('hidden', tab !== 'signup');
+  document.getElementById('tab-login').classList.toggle('hidden', tab !== 'login');
+}
+
+document.querySelectorAll('.plan-opt').forEach(o => {
+  o.onclick = () => {
+    document.querySelectorAll('.plan-opt').forEach(x => x.classList.remove('active'));
+    o.classList.add('active');
+  };
+});
+
+/* Trigger buttons */
+document.getElementById('login-btn')?.addEventListener('click', e => { e.preventDefault(); openModal('login'); });
+document.getElementById('signup-btn')?.addEventListener('click', e => { e.preventDefault(); openModal('signup'); });
+document.getElementById('hero-trial-btn')?.addEventListener('click', () => openModal('signup'));
+document.getElementById('hero-demo-btn')?.addEventListener('click', () =>
+  document.getElementById('how-it-works')?.scrollIntoView({ behavior: 'smooth' }));
+document.getElementById('cta-signup-btn')?.addEventListener('click', () => openModal('signup'));
+
+document.querySelectorAll('.pc-btn').forEach(b => b.addEventListener('click', () => {
+  openModal('signup');
+  const plan = b.dataset.plan;
+  document.querySelectorAll('.plan-opt').forEach(o => {
+    o.classList.toggle('active', o.dataset.plan === plan);
+  });
+}));
+
+/* ── SAVINGS CALCULATOR ──────────────────────────── */
+(function initSavingsCalc() {
+  const weeklyEl = document.getElementById('calc-weekly');
+  const targetEl = document.getElementById('calc-target');
+  const timeEl   = document.getElementById('calc-result-time');
+  const dateEl   = document.getElementById('calc-result-date');
+  if (!weeklyEl || !targetEl) return;
+
+  function update() {
+    const weekly = Math.max(1, parseFloat(weeklyEl.value) || 1);
+    const target = Math.max(1, parseFloat(targetEl.value) || 1);
+    const weeks = Math.ceil(target / weekly);
+    timeEl.textContent = `${weeks} week${weeks === 1 ? '' : 's'}`;
+    const hitDate = new Date();
+    hitDate.setDate(hitDate.getDate() + weeks * 7);
+    dateEl.textContent = `around ${hitDate.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}`;
+  }
+  weeklyEl.addEventListener('input', update);
+  targetEl.addEventListener('input', update);
+  update();
+})();
+
+/* ── RESOURCE CARDS ─────────────────────────────── */
+document.querySelectorAll('.resource-card').forEach(card => {
+  card.addEventListener('click', () => card.classList.toggle('open'));
+});
+
+/* ── FAQ ACCORDION ─────────────────────────────── */
+document.querySelectorAll('.faq-item').forEach(item => {
+  item.querySelector('.faq-q').addEventListener('click', () => {
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  });
+});
+
+/* ── LOGO → HOME ─────────────────────────────────── */
+document.getElementById('nav-logo-btn')?.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+document.getElementById('dash-logo-btn')?.addEventListener('click', () => {
+  document.getElementById('landing-view').style.display = '';
+  document.getElementById('dashboard-view').style.display = 'none';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  toast('Back to Lumex home');
+});
+
+/* ── SYNC WITH BACKEND (best-effort — falls back to local-only if no server is deployed) ── */
+async function syncPull() {
+  if (!token) return;
+  try {
+    const res = await fetch('/api/data', { headers: { 'Authorization': `Bearer ${token}` } });
+    if (!res.ok) return;
+    const data = await res.json();
+    entries   = data.entries   || entries;
+    goals     = data.goals     || goals;
+    budgets   = data.budgets   || budgets;
+    recurring = data.recurring || recurring;
+    save(); saveGoals(); saveBudgets(); saveRecurring();
+  } catch (e) { /* offline / no backend deployed — local data stays authoritative */ }
+}
+async function syncPush() {
+  if (!token) return;
+  try {
+    await fetch('/api/data', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+      body: JSON.stringify({ entries, goals, budgets, recurring })
+    });
+  } catch (e) { /* offline / no backend deployed — silently skip, local copy is safe */ }
+}
+
+/* ── 4. SIGNUP ─────────────────────────────────── */
+document.getElementById('do-signup').onclick = async () => {
+  const name  = document.getElementById('m-name').value.trim();
+  const email = document.getElementById('m-email').value.trim();
+  const pass  = document.getElementById('m-pass').value;
+  const plan  = document.querySelector('.plan-opt.active')?.dataset.plan || 'free';
+
+  if (!name)  { shake(document.getElementById('m-name'));  toast('Enter your name.', 'error');  return; }
+  if (!email.includes('@')) { shake(document.getElementById('m-email')); toast('Enter a valid email.', 'error'); return; }
+  if (pass.length < 8) { shake(document.getElementById('m-pass')); toast('Password must be 8+ chars.', 'error'); return; }
+
+  try {
+    const res = await fetch('/api/signup', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, email, password: pass, plan })
+    });
+    const data = await res.json();
+    if (!res.ok) { toast(data.error || 'Could not create account.', 'error'); return; }
+    token = data.token; user = data.user;
+    localStorage.setItem('lx-token', token);
+    localStorage.setItem('lx-user', JSON.stringify(user));
+    await syncPull();
+  } catch (e) {
+    // No backend deployed yet — fall back to a local-only account so the demo still works.
+    user = { name, email, plan, created: Date.now() };
+    localStorage.setItem('lx-user', JSON.stringify(user));
+  }
+  closeModal();
+  showDashboard();
+  toast(`Welcome to Lumex, ${name}!`, 'success');
+};
+
+/* ── LOGIN ─────────────────────────────────────── */
+document.getElementById('do-login').onclick = async () => {
+  const email = document.getElementById('l-email').value.trim();
+  const pass  = document.getElementById('l-pass').value;
+
+  if (!email) { shake(document.getElementById('l-email')); toast('Enter your email.', 'error'); return; }
+  if (!pass)  { shake(document.getElementById('l-pass'));  toast('Enter your password.', 'error'); return; }
+
+  try {
+    const res = await fetch('/api/login', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password: pass })
+    });
+    const data = await res.json();
+    if (!res.ok) { shake(document.getElementById('l-email')); toast(data.error || 'Login failed.', 'error'); return; }
+    token = data.token; user = data.user;
+    localStorage.setItem('lx-token', token);
+    localStorage.setItem('lx-user', JSON.stringify(user));
+    await syncPull();
+    closeModal();
+    showDashboard();
+    toast(`Welcome back, ${user.name}!`, 'success');
+  } catch (e) {
+    // No backend deployed — fall back to whatever local account exists.
+    const stored = JSON.parse(localStorage.getItem('lx-user') || 'null');
+    if (stored && stored.email === email) {
+      user = stored;
+      closeModal();
+      showDashboard();
+      toast(`Welcome back, ${user.name}!`, 'success');
+    } else {
+      shake(document.getElementById('l-email'));
+      toast('No account found. Please sign up.', 'error');
+    }
+  }
+};
+
+/* ── SHOW DASHBOARD ────────────────────────────── */
+/* ── LEGAL PAGES (in-page) ────────────────────── */
+function showLegal(which) {
+  document.getElementById('landing-view').style.display = 'none';
+  document.getElementById('dashboard-view').style.display = 'none';
+  document.getElementById('legal-view').style.display = 'block';
+  document.getElementById('legal-privacy').style.display = which === 'privacy' ? 'block' : 'none';
+  document.getElementById('legal-terms').style.display = which === 'terms' ? 'block' : 'none';
+  window.scrollTo(0, 0);
+}
+function hideLegal() {
+  document.getElementById('legal-view').style.display = 'none';
+  if (user) { document.getElementById('dashboard-view').style.display = 'block'; }
+  else { document.getElementById('landing-view').style.display = ''; }
+}
+document.getElementById('legal-back-btn')?.addEventListener('click', hideLegal);
+document.getElementById('legal-logo-btn')?.addEventListener('click', hideLegal);
+
+function showDashboard() {
+  document.getElementById('legal-view').style.display = 'none';
+  document.getElementById('landing-view').style.display = 'none';
+  document.getElementById('dashboard-view').style.display = 'block';
+  document.getElementById('dash-username').textContent = user.name;
+  document.getElementById('dash-name-display').textContent = user.name.split(' ')[0];
+
+  // Set user avatar initials
+  const avatar = document.getElementById('dash-avatar');
+  if (avatar) avatar.textContent = user.name.charAt(0).toUpperCase();
+
+  setGreeting();
+  applyPlanGates();
+  processDueRecurring();
+  renderAll();
+  switchPanel('overview');
+
+  const banner = document.getElementById('verify-banner');
+  if (banner) banner.style.display = (token && user.verified === false) ? 'flex' : 'none';
+}
+
+document.getElementById('resend-verify-btn')?.addEventListener('click', async () => {
+  if (!token) return;
+  try {
+    const res = await fetch('/api/resend-verification', {
+      method: 'POST',
+      headers: { 'Authorization': `Bearer ${token}` },
+    });
+    const data = await res.json();
+    if (!res.ok) { toast(data.error || 'Could not resend right now.', 'error'); return; }
+    toast(data.alreadyVerified ? 'Your email is already verified!' : 'Verification email sent!', 'success');
+  } catch (e) {
+    toast('Could not reach the server — is the backend deployed?', 'error');
+  }
+});
+
+/* ── PLAN GATING ─────────────────────────────────── */
+const PLAN_LIMITS = {
+  free:  { entries: 10, goals: 0, analytics: false, ai: false, budgets: false },
+  pro:   { entries: Infinity, goals: 5, analytics: true,  ai: true, budgets: true },
+  elite: { entries: Infinity, goals: Infinity, analytics: true, ai: true, budgets: true },
+};
+function currentPlan() { return PLAN_LIMITS[user?.plan] || PLAN_LIMITS.free; }
+
+function applyPlanGates() {
+  const plan = currentPlan();
+  document.getElementById('lock-analytics').style.display = plan.analytics ? 'none' : 'inline';
+  document.getElementById('lock-goals').style.display     = plan.goals > 0 ? 'none' : 'inline';
+  document.getElementById('lock-ai').style.display        = plan.ai ? 'none' : 'inline';
+  document.getElementById('lock-budgets').style.display   = plan.budgets ? 'none' : 'inline';
+}
+
+function showUpsell(panelId, feature) {
+  const panel = document.getElementById('panel-' + panelId);
+  if (!panel) return;
+  let overlay = panel.querySelector('.upsell-overlay');
+  if (!overlay) {
+    overlay = document.createElement('div');
+    overlay.className = 'upsell-overlay';
+    panel.appendChild(overlay);
+  }
+  overlay.innerHTML = `
+    <div class="upsell-card">
+      <div class="upsell-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+      <h3>${feature} is a Pro feature</h3>
+      <p>Upgrade to Pro or Elite to unlock ${feature.toLowerCase()} and get the most out of Lumex.</p>
+      <button class="btn-primary" id="upsell-btn-${panelId}">Upgrade Now →</button>
+    </div>`;
+  overlay.style.display = 'flex';
+  document.getElementById(`upsell-btn-${panelId}`).onclick = () => openUpgradeModal('pro');
+}
+function hideUpsell(panelId) {
+  const overlay = document.getElementById('panel-' + panelId)?.querySelector('.upsell-overlay');
+  if (overlay) overlay.style.display = 'none';
+}
+
+/* ── UPGRADE / MOCK CHECKOUT ───────────────────────
+   This is a demo checkout flow only — it never contacts a real payment
+   processor and never charges a real card. It fakes a short "processing"
+   delay, then just sets user.plan locally so the rest of the app's plan
+   gating behaves as if the upgrade happened. Wire up a real processor
+   (e.g. Stripe) here before accepting real users/money. */
+const upgradeModal = document.getElementById('upgrade-modal');
+let upgradeTargetPlan = 'pro';
+
+function openUpgradeModal(preferredPlan = 'pro') {
+  if (!user) { openModal('signup'); return; }
+  upgradeTargetPlan = user.plan === 'pro' ? 'elite' : preferredPlan;
+  document.querySelectorAll('#upgrade-plan-selector .plan-opt').forEach(o =>
+    o.classList.toggle('active', o.dataset.plan === upgradeTargetPlan));
+  document.getElementById('upgrade-modal-sub').textContent = upgradeTargetPlan === 'elite'
+    ? 'Elite unlocks unlimited goals and CSV export, on top of everything in Pro.'
+    : 'Pro unlocks unlimited entries, analytics, budgets, and the AI advisor.';
+  upgradeModal.classList.add('open');
+}
+function closeUpgradeModal() { upgradeModal.classList.remove('open'); }
+
+document.getElementById('upgrade-modal-close').onclick = closeUpgradeModal;
+upgradeModal.addEventListener('click', e => { if (e.target === upgradeModal) closeUpgradeModal(); });
+
+document.querySelectorAll('#upgrade-plan-selector .plan-opt').forEach(o => {
+  o.addEventListener('click', () => {
+    upgradeTargetPlan = o.dataset.plan;
+    document.querySelectorAll('#upgrade-plan-selector .plan-opt').forEach(x => x.classList.remove('active'));
+    o.classList.add('active');
+    document.getElementById('upgrade-modal-sub').textContent = upgradeTargetPlan === 'elite'
+      ? 'Elite unlocks unlimited goals and CSV export, on top of everything in Pro.'
+      : 'Pro unlocks unlimited entries, analytics, budgets, and the AI advisor.';
+  });
+});
+
+/* Light input formatting so the form feels like a real card form */
+const ccName   = document.getElementById('cc-name');
+const ccNumber = document.getElementById('cc-number');
+const ccExpiry = document.getElementById('cc-expiry');
+const ccCvc    = document.getElementById('cc-cvc');
+
+ccNumber?.addEventListener('input', () => {
+  const v = ccNumber.value.replace(/\D/g, '').slice(0, 16);
+  ccNumber.value = v.replace(/(\d{4})(?=\d)/g, '$1 ');
+});
+ccExpiry?.addEventListener('input', () => {
+  let v = ccExpiry.value.replace(/\D/g, '').slice(0, 4);
+  if (v.length > 2) v = v.slice(0, 2) + '/' + v.slice(2);
+  ccExpiry.value = v;
+});
+ccCvc?.addEventListener('input', () => { ccCvc.value = ccCvc.value.replace(/\D/g, '').slice(0, 4); });
+
+document.getElementById('do-upgrade').onclick = async () => {
+  const name   = ccName.value.trim();
+  const number = ccNumber.value.replace(/\s/g, '');
+  const expiry = ccExpiry.value;
+  const cvc    = ccCvc.value;
+
+  if (!name)                          { shake(ccName);   toast('Enter the name on the card.', 'error'); return; }
+  if (number.length < 15)             { shake(ccNumber); toast('Enter a valid card number.', 'error');  return; }
+  if (!/^\d{2}\/\d{2}$/.test(expiry)) { shake(ccExpiry); toast('Enter a valid expiry date.', 'error');  return; }
+  if (cvc.length < 3)                 { shake(ccCvc);    toast('Enter a valid CVC.', 'error');          return; }
+
+  const btn     = document.getElementById('do-upgrade');
+  const btnText = document.getElementById('upgrade-btn-text');
+  btn.disabled  = true;
+  btnText.innerHTML = '<span class="btn-spinner"></span>Processing…';
+
+  // Simulated processing delay only — no real payment gateway is called.
+  await new Promise(r => setTimeout(r, 1200));
+
+  user.plan = upgradeTargetPlan;
+  localStorage.setItem('lx-user', JSON.stringify(user));
+  syncPush?.();
+
+  btn.disabled = false;
+  btnText.textContent = 'Subscribe →';
+  closeUpgradeModal();
+  applyPlanGates();
+  ['analytics', 'goals', 'budgets', 'ai'].forEach(hideUpsell);
+  renderAll();
+  toast(`You're on ${upgradeTargetPlan === 'elite' ? 'Elite' : 'Pro'} now!`, 'success');
+
+  ccName.value = ''; ccNumber.value = ''; ccExpiry.value = ''; ccCvc.value = '';
+};
+
+/* ── LOGOUT ────────────────────────────────────── */
+document.getElementById('dash-logout').onclick = () => {
+  document.getElementById('landing-view').style.display = '';
+  document.getElementById('dashboard-view').style.display = 'none';
+  toast('Logged out. See you soon!');
+};
+
+/* ── DASH NAVIGATION ────────────────────────────── */
+document.querySelectorAll('.dash-nav-link[data-panel]').forEach(b => {
+  b.onclick = () => switchPanel(b.dataset.panel);
+});
+
+function switchPanel(id) {
+  document.querySelectorAll('.dash-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-' + id)?.classList.add('active');
+  document.querySelectorAll('.dash-nav-link').forEach(b =>
+    b.classList.toggle('active', b.dataset.panel === id));
+
+  const plan = currentPlan();
+  if (id === 'analytics') { renderAnalytics(); plan.analytics ? hideUpsell('analytics') : showUpsell('analytics', 'Analytics'); }
+  if (id === 'goals')     { renderGoals();     plan.goals > 0  ? hideUpsell('goals')     : showUpsell('goals', 'Goal Tracking'); }
+  if (id === 'budgets')   { renderBudgets();   plan.budgets    ? hideUpsell('budgets')   : showUpsell('budgets', 'Budgets'); }
+  if (id === 'ai')        { plan.ai ? hideUpsell('ai') : showUpsell('ai', 'AI Advisor'); }
+  if (id === 'overview')  renderOverview();
+}
+
+/* ── SAVE ──────────────────────────────────────── */
+function save()          { localStorage.setItem('lx-entries',   JSON.stringify(entries));   syncPush(); }
+function saveGoals()     { localStorage.setItem('lx-goals',     JSON.stringify(goals));     syncPush(); }
+function saveBudgets()   { localStorage.setItem('lx-budgets',   JSON.stringify(budgets));   syncPush(); }
+function saveRecurring() { localStorage.setItem('lx-recurring', JSON.stringify(recurring)); syncPush(); }
+
+/* ── TRACKER ────────────────────────────────────── */
+document.getElementById('add-inc-btn')?.addEventListener('click', () => addEntry('income'));
+document.getElementById('add-exp-btn')?.addEventListener('click', () => addEntry('expense'));
+
+['inc-desc', 'inc-amt'].forEach(id =>
+  document.getElementById(id)?.addEventListener('keydown', e => { if (e.key === 'Enter') addEntry('income'); }));
+['exp-desc', 'exp-amt'].forEach(id =>
+  document.getElementById(id)?.addEventListener('keydown', e => { if (e.key === 'Enter') addEntry('expense'); }));
+
+document.getElementById('exp-split')?.addEventListener('change', (e) => {
+  document.getElementById('exp-split-pct').style.display = e.target.checked ? '' : 'none';
+});
+
+function addEntry(type) {
+  const dId  = type === 'income' ? 'inc-desc' : 'exp-desc';
+  const aId  = type === 'income' ? 'inc-amt'  : 'exp-amt';
+  const rId  = type === 'income' ? 'inc-recur' : 'exp-recur';
+  let   desc = document.getElementById(dId).value.trim();
+  const rawAmt = parseFloat(document.getElementById(aId).value);
+  const wantsRecur = document.getElementById(rId)?.checked;
+
+  const isSplit = type === 'expense' && document.getElementById('exp-split')?.checked;
+  const splitPct = isSplit ? Math.min(100, Math.max(1, parseFloat(document.getElementById('exp-split-pct').value) || 50)) : 100;
+  const amt = isSplit ? +(rawAmt * (splitPct / 100)).toFixed(2) : rawAmt;
+
+  if (!desc) { shake(document.getElementById(dId)); toast('Add a description.', 'error'); return; }
+  if (isNaN(rawAmt) || rawAmt <= 0) { shake(document.getElementById(aId)); toast('Enter a valid amount.', 'error'); return; }
+
+  const limit = currentPlan().entries;
+  if (entries.length >= limit) {
+    toast(`Free plan is capped at ${limit} entries — upgrade to Pro for unlimited logging.`, 'error');
+    openUpgradeModal('pro');
+    return;
+  }
+
+  if (isSplit) desc += ` (split, your ${splitPct}% share)`;
+
+  entries.push({ id: Date.now(), type, description: desc, amount: amt, date: new Date().toISOString() });
+  save();
+
+  if (wantsRecur) {
+    const next = new Date();
+    next.setMonth(next.getMonth() + 1);
+    recurring.push({ id: Date.now() + 1, type, description: desc, amount: amt, nextDate: next.toISOString() });
+    saveRecurring();
+    document.getElementById(rId).checked = false;
+  }
+
+  // ── Spending alerts ──
+  if (type === 'expense') {
+    const priorExpenses = entries.filter(e => e.type === 'expense' && e.id !== entries[entries.length - 1].id);
+    if (priorExpenses.length >= 3) {
+      const avg = priorExpenses.reduce((s, e) => s + e.amount, 0) / priorExpenses.length;
+      if (amt > avg * 2.5) {
+        setTimeout(() => toast(`Heads up — that's ${Math.round(amt / avg)}x your average expense.`, 'error'), 900);
+      }
+    }
+    const cat = categorize(desc);
+    const budget = budgets.find(b => b.category === cat);
+    if (budget) {
+      const now = new Date();
+      const monthSpend = entries.filter(e => e.type === 'expense' && categorize(e.description) === cat &&
+        new Date(e.date).getMonth() === now.getMonth() && new Date(e.date).getFullYear() === now.getFullYear())
+        .reduce((s, e) => s + e.amount, 0);
+      if (monthSpend > budget.amount) {
+        setTimeout(() => toast(`You're over your ${cat} budget for this month.`, 'error'), 1600);
+      }
+    }
+  }
+
+  renderAll();
+  document.getElementById(dId).value = '';
+  document.getElementById(aId).value = '';
+  if (isSplit) { document.getElementById('exp-split').checked = false; document.getElementById('exp-split-pct').style.display = 'none'; }
+  toast(type === 'income' ? `+${fmt(amt)} logged!` : `−${fmt(amt)} expense logged.`, 'success');
+}
+
+document.getElementById('export-json-btn')?.addEventListener('click', () => {
+  const backup = { entries, goals, budgets, recurring, exportedAt: new Date().toISOString() };
+  const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+  const url  = URL.createObjectURL(blob);
+  const a    = document.createElement('a');
+  a.href = url;
+  a.download = `lumex-backup-${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  toast('Backup downloaded!', 'success');
+});
+
+document.getElementById('import-json-input')?.addEventListener('change', (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const data = JSON.parse(reader.result);
+      if (!Array.isArray(data.entries)) throw new Error('bad file');
+      entries   = data.entries   || [];
+      goals     = data.goals     || [];
+      budgets   = data.budgets   || [];
+      recurring = data.recurring || [];
+      save(); saveGoals(); saveBudgets(); saveRecurring();
+      renderAll();
+      toast('Backup restored!', 'success');
+    } catch (err) {
+      toast('That file doesn\'t look like a valid Lumex backup.', 'error');
+    }
+    e.target.value = '';
+  };
+  reader.readAsText(file);
+});
+
+document.getElementById('export-csv-btn')?.addEventListener('click', () => {
+  if (user?.plan !== 'elite') {
+    toast('CSV export is an Elite feature — upgrade to unlock it.', 'error');
+    openUpgradeModal('elite');
+    return;
+  }
+  if (entries.length === 0) { toast('No entries to export yet.', 'error'); return; }
+  const rows = [['Date', 'Description', 'Type', 'Amount']]
+    .concat(entries.map(e => [fmtDate(e.date), e.description, e.type, e.amount.toFixed(2)]));
+  const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+  const blob = new Blob([csv], { type: 'text/csv' });
+  const url  = URL.createObjectURL(blob);
+  const a    = document.createElement('a');
+  a.href = url;
+  a.download = `lumex-journal-${new Date().toISOString().slice(0,10)}.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+  toast('Journal exported!', 'success');
+});
+
+function deleteEntry(id) {
+  entries = entries.filter(e => e.id !== id);
+  save();
+  renderAll();
+  toast('Entry deleted.');
+}
+
+/* ── RECURRING ENTRIES ───────────────────────────── */
+function renderRecurring() {
+  const card = document.getElementById('recurring-card');
+  const tbody = document.getElementById('recurring-body');
+  if (!card || !tbody) return;
+  if (recurring.length === 0) { card.style.display = 'none'; return; }
+  card.style.display = 'block';
+  tbody.innerHTML = recurring.map(r => `
+    <tr>
+      <td>${esc(r.description)}</td>
+      <td><span class="badge ${r.type === 'income' ? 'inc' : 'exp'}">${r.type === 'income' ? 'Income' : 'Expense'}</span></td>
+      <td class="${r.type === 'income' ? 'amt-pos' : 'amt-neg'}">${r.type === 'income' ? '+' : '−'}${fmt(r.amount)}</td>
+      <td>${fmtDate(r.nextDate)}</td>
+      <td><button class="del-btn" onclick="deleteRecurring(${r.id})">Remove</button></td>
+    </tr>`).join('');
+}
+
+function deleteRecurring(id) {
+  recurring = recurring.filter(r => r.id !== id);
+  saveRecurring();
+  renderRecurring();
+  toast('Recurring entry removed.');
+}
+
+/* Auto-post any recurring entries whose date has arrived, run once on login */
+function processDueRecurring() {
+  const now = Date.now();
+  let posted = 0;
+  recurring.forEach(r => {
+    while (new Date(r.nextDate).getTime() <= now) {
+      entries.push({ id: Date.now() + Math.random(), type: r.type, description: r.description, amount: r.amount, date: new Date().toISOString() });
+      const next = new Date(r.nextDate);
+      next.setMonth(next.getMonth() + 1);
+      r.nextDate = next.toISOString();
+      posted++;
+    }
+  });
+  if (posted > 0) {
+    save();
+    saveRecurring();
+    toast(`${posted} recurring ${posted === 1 ? 'entry' : 'entries'} auto-logged.`, 'success');
+  }
+}
+
+/* ── RENDER JOURNAL ─────────────────────────────── */
+function renderJournal(tbodyId, limit = null) {
+  const tbody = document.getElementById(tbodyId);
+  if (!tbody) return;
+  const list = limit ? [...entries].reverse().slice(0, limit) : [...entries].reverse();
+  if (list.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="5" class="j-empty">No entries yet — log your first one above</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = list.map(e => `
+    <tr>
+      <td>${fmtDate(e.date)}</td>
+      <td>${esc(e.description)}</td>
+      <td><span class="badge ${e.type === 'income' ? 'inc' : 'exp'}">${e.type === 'income' ? 'Income' : 'Expense'}</span></td>
+      <td class="${e.type === 'income' ? 'amt-pos' : 'amt-neg'}">${e.type === 'income' ? '+' : '−'}${fmt(e.amount)}</td>
+      <td>${tbodyId === 'journal-body' ? `<button class="del-btn" onclick="deleteEntry(${e.id})">Delete</button>` : ''}</td>
+    </tr>`).join('');
+}
+
+/* ── RENDER OVERVIEW ────────────────────────────── */
+function renderOverview() {
+  const income  = entries.filter(e => e.type === 'income').reduce((s, e) => s + e.amount, 0);
+  const expense = entries.filter(e => e.type === 'expense').reduce((s, e) => s + e.amount, 0);
+  const net = income - expense;
+
+  document.getElementById('ov-income').textContent  = fmt(income);
+  document.getElementById('ov-expense').textContent = fmt(expense);
+  document.getElementById('ov-entries').textContent = entries.length;
+
+  const netEl = document.getElementById('ov-net');
+  netEl.textContent = fmt(net);
+  netEl.className = `dc-val ${net >= 0 ? 'green' : 'red'}`;
+
+  const streak = computeStreak();
+  document.getElementById('ov-streak').textContent = `${streak} day${streak === 1 ? '' : 's'}`;
+  document.getElementById('ov-streak-sub').textContent =
+    streak === 0 ? 'Log today to start one!' : streak >= 7 ? 'On fire — keep it up!' : 'Log again today to keep it going.';
+
+  renderNetWorthChart();
+  renderJournal('recent-body', 5);
+}
+
+/* ── STREAK ────────────────────────────────────── */
+function computeStreak() {
+  if (entries.length === 0) return 0;
+  const days = new Set(entries.map(e => new Date(e.date).toDateString()));
+  let streak = 0;
+  let cursor = new Date();
+  // If nothing logged today yet, still let yesterday count as the streak-in-progress.
+  if (!days.has(cursor.toDateString())) cursor.setDate(cursor.getDate() - 1);
+  while (days.has(cursor.toDateString())) {
+    streak++;
+    cursor.setDate(cursor.getDate() - 1);
+  }
+  return streak;
+}
+
+/* ── NET WORTH CHART (simple inline SVG line chart) ── */
+function renderNetWorthChart() {
+  const el = document.getElementById('networth-chart');
+  if (!el) return;
+  if (entries.length === 0) {
+    el.innerHTML = '<p class="empty-msg">Log a few entries to see your net worth trend.</p>';
+    return;
+  }
+  const sorted = [...entries].sort((a, b) => new Date(a.date) - new Date(b.date));
+  let running = 0;
+  const points = sorted.map(e => {
+    running += e.type === 'income' ? e.amount : -e.amount;
+    return { date: e.date, value: running };
+  });
+  const w = 640, h = 160, pad = 24;
+  const vals = points.map(p => p.value);
+  const min = Math.min(0, ...vals), max = Math.max(0, ...vals);
+  const range = (max - min) || 1;
+  const stepX = points.length > 1 ? (w - pad * 2) / (points.length - 1) : 0;
+  const coords = points.map((p, i) => {
+    const x = pad + i * stepX;
+    const y = h - pad - ((p.value - min) / range) * (h - pad * 2);
+    return `${x},${y}`;
+  });
+  const zeroY = h - pad - ((0 - min) / range) * (h - pad * 2);
+  const last = points[points.length - 1].value;
+  const color = last >= 0 ? 'var(--green)' : 'var(--red)';
+  el.innerHTML = `
+    <svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;display:block">
+      <line x1="${pad}" y1="${zeroY}" x2="${w - pad}" y2="${zeroY}" stroke="rgba(255,255,255,0.12)" stroke-dasharray="4 4"/>
+      <polyline points="${coords.join(' ')}" fill="none" stroke="${color}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="${coords[coords.length - 1].split(',')[0]}" cy="${coords[coords.length - 1].split(',')[1]}" r="4" fill="${color}"/>
+    </svg>
+    <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:11px;color:var(--text-dim);margin-top:6px">
+      <span>${fmtDate(points[0].date)}</span>
+      <span style="color:${color}">${fmt(last)}</span>
+      <span>${fmtDate(points[points.length - 1].date)}</span>
+    </div>`;
+}
+
+/* ── RENDER ANALYTICS ─────────────────────────── */
+function renderAnalytics() {
+  const income  = entries.filter(e => e.type === 'income').reduce((s, e) => s + e.amount, 0);
+  const expense = entries.filter(e => e.type === 'expense').reduce((s, e) => s + e.amount, 0);
+  const exps    = entries.filter(e => e.type === 'expense');
+  const days    = exps.length ? Math.max(1, Math.ceil((Date.now() - new Date(entries[0].date)) / 864e5)) : 1;
+
+  document.getElementById('avg-daily').textContent  = fmt(expense / days);
+  document.getElementById('savings-rate').textContent =
+    income ? Math.round(((income - expense) / income) * 100) + '%' : '0%';
+
+  const big = exps.reduce((m, e) => e.amount > m.amount ? e : m, { amount: 0, description: '—' });
+  document.getElementById('biggest-exp').textContent = big.description === '—' ? '—' : `${big.description} (${fmt(big.amount)})`;
+
+  const srcs = new Set(entries.filter(e => e.type === 'income').map(e => e.description.toLowerCase())).size;
+  document.getElementById('inc-sources').textContent = srcs;
+
+  const catTotals = {};
+  exps.forEach(e => {
+    const cat = categorize(e.description);
+    catTotals[cat] = (catTotals[cat] || 0) + e.amount;
+  });
+
+  const colors = ['#f87171','#fbbf24','#38bdf8','#a78bfa','#34d399'];
+  const barsEl = document.getElementById('expense-bars');
+  if (Object.keys(catTotals).length === 0) {
+    barsEl.innerHTML = '<p class="empty-msg">No expenses logged yet.</p>';
+  } else {
+    const maxV = Math.max(...Object.values(catTotals));
+    barsEl.innerHTML = Object.entries(catTotals).map(([cat, val], i) => `
+      <div class="a-bar-row">
+        <span class="a-bar-lbl">${cat}</span>
+        <div class="a-bar-track"><div class="a-bar-fill" style="width:${Math.round((val/maxV)*100)}%;background:${colors[i % colors.length]}"></div></div>
+        <span class="a-bar-pct">${fmt(val)}</span>
+      </div>`).join('');
+  }
+
+  document.getElementById('summary-stats').innerHTML = [
+    ['Total Income',   fmt(income),                 income >= 0 ? '#34d399' : '#f87171'],
+    ['Total Expenses', fmt(expense),                '#f87171'],
+    ['Net Savings',    fmt(income - expense),       income - expense >= 0 ? '#34d399' : '#f87171'],
+    ['Savings Rate',   income ? Math.round(((income - expense) / income) * 100) + '%' : '0%', '#a78bfa'],
+    ['Total Entries',  entries.length,              '#fff'],
+  ].map(([l, v, c]) =>
+    `<div class="mini-stat"><span class="mini-stat-lbl">${l}</span><span class="mini-stat-val" style="color:${c}">${v}</span></div>`
+  ).join('');
+}
+
+/* ── GOALS ─────────────────────────────────────── */
+document.getElementById('add-goal-btn')?.addEventListener('click', () => {
+  const name   = document.getElementById('goal-name').value.trim();
+  const target = parseFloat(document.getElementById('goal-target').value);
+  if (!name) { shake(document.getElementById('goal-name')); toast('Enter a goal name.', 'error'); return; }
+  if (isNaN(target) || target <= 0) { shake(document.getElementById('goal-target')); toast('Enter a valid target.', 'error'); return; }
+  const goalLimit = currentPlan().goals;
+  if (goals.length >= goalLimit) {
+    toast(goalLimit === 0 ? 'Goal tracking is a Pro feature — upgrade to unlock it.' : `Pro plan is capped at ${goalLimit} goals — upgrade to Elite for unlimited.`, 'error');
+    openUpgradeModal(goalLimit === 0 ? 'pro' : 'elite');
+    return;
+  }
+  goals.push({ id: Date.now(), name, target, created: Date.now() });
+  saveGoals();
+  renderGoals();
+  document.getElementById('goal-name').value   = '';
+  document.getElementById('goal-target').value = '';
+  toast(`Goal "${name}" added!`, 'success');
+});
+
+function renderGoals() {
+  const el = document.getElementById('goals-list');
+  if (!el) return;
+  const totalSaved = entries.filter(e => e.type === 'income').reduce((s, e) => s + e.amount, 0)
+                   - entries.filter(e => e.type === 'expense').reduce((s, e) => s + e.amount, 0);
+  if (goals.length === 0) {
+    el.innerHTML = '<p class="empty-msg">No goals yet. Add one below!</p>';
+    return;
+  }
+  // Priority-ordered funding: array order = priority. Each goal is funded up to
+  // its target before the next goal gets anything, so the same dollar isn't
+  // counted toward two goals at once.
+  let remaining = Math.max(0, totalSaved);
+  el.innerHTML = goals.map((g, i) => {
+    const saved = Math.max(0, Math.min(remaining, g.target));
+    remaining -= saved;
+    const pct = Math.round((saved / g.target) * 100);
+    return `<div class="goal-item">
+      <div class="goal-header">
+        <span class="goal-name">#${i + 1} ${esc(g.name)}</span>
+        <div style="display:flex;gap:8px;align-items:center">
+          <span class="goal-pct">${pct}%</span>
+          <button class="del-btn" ${i === 0 ? 'disabled style="opacity:.3;cursor:default"' : ''} onclick="moveGoal(${g.id}, -1)">↑</button>
+          <button class="del-btn" ${i === goals.length - 1 ? 'disabled style="opacity:.3;cursor:default"' : ''} onclick="moveGoal(${g.id}, 1)">↓</button>
+          <button class="del-btn" onclick="deleteGoal(${g.id})">Remove</button>
+        </div>
+      </div>
+      <div class="goal-prog"><div class="goal-prog-fill" style="width:${pct}%"></div></div>
+      <div class="goal-footer"><span>${fmt(saved)} saved</span><span>${fmt(g.target)} goal</span></div>
+    </div>`;
+  }).join('');
+}
+
+function moveGoal(id, dir) {
+  const i = goals.findIndex(g => g.id === id);
+  const j = i + dir;
+  if (i < 0 || j < 0 || j >= goals.length) return;
+  [goals[i], goals[j]] = [goals[j], goals[i]];
+  saveGoals();
+  renderGoals();
+}
+
+function deleteGoal(id) {
+  goals = goals.filter(g => g.id !== id);
+  saveGoals();
+  renderGoals();
+  toast('Goal removed.');
+}
+
+/* ── BUDGETS ───────────────────────────────────── */
+document.getElementById('add-budget-btn')?.addEventListener('click', () => {
+  const cat    = document.getElementById('budget-cat').value;
+  const amount = parseFloat(document.getElementById('budget-amt').value);
+  if (isNaN(amount) || amount <= 0) { shake(document.getElementById('budget-amt')); toast('Enter a valid budget amount.', 'error'); return; }
+  if (budgets.some(b => b.category === cat)) {
+    budgets = budgets.map(b => b.category === cat ? { ...b, amount } : b);
+    toast(`${cat} budget updated.`, 'success');
+  } else {
+    budgets.push({ id: Date.now(), category: cat, amount });
+    toast(`${cat} budget added.`, 'success');
+  }
+  saveBudgets();
+  renderBudgets();
+  document.getElementById('budget-amt').value = '';
+});
+
+function renderBudgets() {
+  const el = document.getElementById('budgets-list');
+  if (!el) return;
+  if (budgets.length === 0) {
+    el.innerHTML = '<p class="empty-msg">No budgets yet. Add one below!</p>';
+    return;
+  }
+  const now = new Date();
+  const monthSpend = {};
+  entries.filter(e => e.type === 'expense').forEach(e => {
+    const d = new Date(e.date);
+    if (d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear()) {
+      const cat = categorize(e.description);
+      monthSpend[cat] = (monthSpend[cat] || 0) + e.amount;
+    }
+  });
+  el.innerHTML = budgets.map(b => {
+    const spent = monthSpend[b.category] || 0;
+    const pct = Math.min(100, Math.round((spent / b.amount) * 100));
+    const over = spent > b.amount;
+    return `<div class="budget-item">
+      <div class="budget-header">
+        <span class="budget-name">${esc(b.category)}</span>
+        <div style="display:flex;gap:10px;align-items:center">
+          <span class="budget-nums ${over ? 'over' : ''}">${fmt(spent)} / ${fmt(b.amount)}</span>
+          <button class="del-btn" onclick="deleteBudget(${b.id})">Remove</button>
+        </div>
+      </div>
+      <div class="budget-track"><div class="budget-fill" style="width:${pct}%;background:${over ? 'var(--red)' : pct > 80 ? 'var(--amber)' : 'var(--green)'}"></div></div>
+    </div>`;
+  }).join('');
+}
+
+function deleteBudget(id) {
+  budgets = budgets.filter(b => b.id !== id);
+  saveBudgets();
+  renderBudgets();
+  toast('Budget removed.');
+}
+
+/* ── AI ADVISOR ─────────────────────────────────── */
+const aiInput = document.getElementById('ai-input');
+const aiSend  = document.getElementById('ai-send');
+const aiMsgs  = document.getElementById('ai-messages');
+
+const toneSelect = document.getElementById('ai-tone-select');
+if (toneSelect) {
+  toneSelect.value = aiTone;
+  toneSelect.addEventListener('change', () => {
+    aiTone = toneSelect.value;
+    localStorage.setItem('lx-ai-tone', aiTone);
+  });
+}
+
+document.getElementById('ai-digest-btn')?.addEventListener('click', () => {
+  if (entries.length === 0) { toast('Log a few entries first so there\'s something to summarize.', 'error'); return; }
+  localStorage.setItem('lx-last-digest', new Date().toISOString());
+  sendToAI("Give me my weekly digest: summarize how I did this week (income, spending, standout categories), how I'm tracking against my budgets and goals, and one specific thing to focus on next week.");
+});
+
+function appendMsg(text, role) {
+  const wrapper = document.createElement('div');
+  wrapper.className = `ai-msg ${role}`;
+
+  if (role === 'bot' || role === 'typing') {
+    const icon = document.createElement('div');
+    icon.className = 'ai-msg-icon';
+    icon.textContent = '◈';
+    wrapper.appendChild(icon);
+  }
+
+  const bubble = document.createElement('div');
+  bubble.className = 'ai-msg-text';
+  bubble.textContent = text;
+  wrapper.appendChild(bubble);
+
+  aiMsgs.appendChild(wrapper);
+  aiMsgs.scrollTop = aiMsgs.scrollHeight;
+  return wrapper;
+}
+
+function buildFinancialContext() {
+  const income  = entries.filter(e => e.type === 'income').reduce((s, e) => s + e.amount, 0);
+  const expense = entries.filter(e => e.type === 'expense').reduce((s, e) => s + e.amount, 0);
+  const net     = income - expense;
+  const savingsRate = income > 0 ? Math.round(((income - expense) / income) * 100) : 0;
+
+  // Top categories
+  const cats = {};
+  entries.filter(e => e.type === 'expense').forEach(e => {
+    const key = e.description;
+    cats[key] = (cats[key] || 0) + e.amount;
+  });
+  const topExpenses = Object.entries(cats)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 5)
+    .map(([k, v]) => `${k}: ${fmt(v)}`)
+    .join(', ');
+
+  const recentEntries = [...entries].reverse().slice(0, 12)
+    .map(e => `${e.type === 'income' ? '+' : '-'}$${e.amount.toFixed(2)} for "${e.description}" on ${fmtDate(e.date)}`)
+    .join('\n');
+
+  let goalRemaining = Math.max(0, net);
+  const goalsSummary = goals.map((g, i) => {
+    const saved = Math.max(0, Math.min(goalRemaining, g.target));
+    goalRemaining -= saved;
+    const pct = Math.round((saved / g.target) * 100);
+    return `#${i + 1} "${g.name}" — $${g.target.toFixed(2)} target, ${pct}% funded`;
+  }).join('; ') || 'No goals set yet';
+
+  const now = new Date();
+  const monthSpend = {};
+  entries.filter(e => e.type === 'expense').forEach(e => {
+    const d = new Date(e.date);
+    if (d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear()) {
+      const cat = categorize(e.description);
+      monthSpend[cat] = (monthSpend[cat] || 0) + e.amount;
+    }
+  });
+  const budgetsSummary = budgets.map(b =>
+    `${b.category}: ${fmt(monthSpend[b.category] || 0)} spent of ${fmt(b.amount)} budget this month`
+  ).join('; ') || 'No budgets set yet';
+
+  const TONE_INSTRUCTIONS = {
+    friend: 'Speak casually but knowledgeably — like a supportive finance-savvy friend.',
+    hype:   'Speak with high energy and enthusiasm — celebrate wins, hype up progress, use an upbeat, motivating voice.',
+    direct: 'Speak plainly and directly — skip the pep talk, lead with the number and the action, no filler.',
+  };
+  const toneLine = TONE_INSTRUCTIONS[aiTone] || TONE_INSTRUCTIONS.friend;
+
+  return {
+    systemPrompt: `You are Lumex AI, a smart, encouraging financial advisor for students and young adults (teens/early 20s). ${toneLine}
+
+The user's current financial data:
+- Total Income (all time): ${fmt(income)}
+- Total Expenses (all time): ${fmt(expense)}
+- Net Balance: ${fmt(net)}
+- Savings Rate: ${savingsRate}%
+- Top Expense Categories: ${topExpenses || 'No expenses yet'}
+- Active Goals: ${goalsSummary}
+- Monthly Budgets: ${budgetsSummary}
+- Entry count: ${entries.length}
+
+Recent transactions:
+${recentEntries || 'No entries yet'}
+
+Guidelines:
+- Give specific, actionable advice based on THEIR actual numbers
+- Keep responses to 3-5 sentences max — teens don't want essays
+- Be encouraging, never preachy or condescending
+- If they have no data yet, motivate them to start logging
+- Focus on practical wins they can act on today`,
+    income,
+    expense,
+    net,
+    savingsRate
+  };
+}
+
+async function sendToAI(question) {
+  question = question.trim();
+  if (!question) return;
+
+  // Add to conversation history
+  aiHistory.push({ role: 'user', content: question });
+
+  appendMsg(question, 'user');
+  if (aiInput) aiInput.value = '';
+
+  const typingEl = appendMsg('Lumex AI is thinking...', 'typing');
+  if (aiSend) aiSend.disabled = true;
+  if (aiInput) aiInput.disabled = true;
+
+  // Hide suggestion chips after first use
+  const chips = document.getElementById('ai-chips');
+  if (chips) chips.style.display = 'none';
+
+  const { systemPrompt, income, expense, net, savingsRate } = buildFinancialContext();
+
+  try {
+    const res = await fetch('/api/advisor', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        systemPrompt,
+        messages: aiHistory // Send full conversation history for multi-turn context
+      })
+    });
+
+    if (!res.ok) {
+      const errData = await res.json().catch(() => ({}));
+      throw new Error(errData.error || `HTTP ${res.status}`);
+    }
+
+    const data  = await res.json();
+    const reply = data.reply || 'I had a hiccup. Could you ask that again?';
+
+    // Add assistant reply to history
+    aiHistory.push({ role: 'assistant', content: reply });
+
+    typingEl.remove();
+    appendMsg(reply, 'bot');
+
+  } catch (err) {
+    typingEl.remove();
+    console.warn('Lumex AI API error — using fallback:', err.message);
+    const fallback = generateLocalAdvice(question, income, expense, net, savingsRate);
+    aiHistory.push({ role: 'assistant', content: fallback });
+    appendMsg(fallback, 'bot');
+  } finally {
+    if (aiSend)  aiSend.disabled  = false;
+    if (aiInput) {
+      aiInput.disabled = false;
+      aiInput.focus();
+    }
+  }
+}
+
+/* Smart local fallback when API is unavailable */
+function generateLocalAdvice(question, income, expense, net, savingsRate) {
+  const q = question.toLowerCase();
+
+  if (q.includes('spending') || q.includes('too much')) {
+    if (expense === 0) return "You haven't logged any expenses yet — once you do, I can tell you exactly where the money's going";
+    if (savingsRate < 10) return `Your savings rate is only ${savingsRate}% — that's quite low. Try picking your single biggest expense and cutting it by 20% this week. Small wins compound!`;
+    if (savingsRate < 20) return `At ${savingsRate}% savings, you're close to the golden 20% mark. Identify your top 1-2 spending categories and set a soft weekly cap on them`;
+    return `Actually, you're doing well! ${savingsRate}% savings rate is above average for teens. Keep that momentum — the habits you build now compound over years`;
+  }
+
+  if (q.includes('save') || q.includes('saving')) {
+    if (income === 0) return "Log some income first and I'll crunch real numbers for you! Head to the Tracker tab to get started";
+    if (net <= 0) return `You're spending more than you earn right now. Start by logging every purchase for 7 days — awareness alone cuts spending by 15-20% for most people`;
+    const weeklyTarget = (net * 0.2).toFixed(2);
+    return `With your current numbers, setting aside $${weeklyTarget}/week would put you at a solid 20% savings rate. Try automating this mentally — "pay yourself first" before optional purchases`;
+  }
+
+  if (q.includes('rate') || q.includes('percent') || q.includes('percentage')) {
+    if (income === 0) return "Add some income entries and I'll calculate your exact savings rate!";
+    return `Your current savings rate is ${savingsRate}%. ${savingsRate >= 20 ? "That's actually great — above the recommended 20%!" : savingsRate >= 10 ? "You're on the right track — push toward 20% and you'll be set" : "The goal is 20%+ — you're building the habit which is the hardest part"}`;
+  }
+
+  if (q.includes('goal') || q.includes('save for') || q.includes('how long')) {
+    if (net <= 0) return "You'll need a positive net balance to fund goals — focus on increasing income or cutting one expense first";
+    const weeksTo500 = Math.ceil(500 / (net / 4));
+    return `At your current pace, you'd reach $500 in about ${weeksTo500} weeks. Check the Goals tab to set a specific target — seeing that progress bar move is genuinely motivating`;
+  }
+
+  if (q.includes('tip') || q.includes('advice') || q.includes('improve') || q.includes('help')) {
+    const tips = [
+      "Try the 48-hour rule for any purchase over $30: wait 2 days before buying. You'll skip 60%+ of impulse buys — that's real money back in your pocket ⏰",
+      "Track every dollar for just 2 weeks. The awareness alone reduces spending by 15-20% — no willpower needed, just visibility",
+      "Find one subscription you forgot about and cancel it. Most teens have 2-3. That's $10-30/month adding up to $120-360/year for nothing",
+      "Round up your expenses mentally: if something costs $6.50, log $7. The buffer adds up to a small cushion you won't miss",
+    ];
+    return tips[Math.floor(Math.random() * tips.length)];
+  }
+
+  if (q.includes('income') || q.includes('earn') || q.includes('make money')) {
+    if (income === 0) return "No income logged yet — start by logging what you already earn. Babysitting, odd jobs, allowance — it all counts! Every dollar matters";
+    return `You've logged ${fmt(income)} in income so far. To grow that, think about turning a skill you have into a service: tutoring, social media help, pet sitting — teens with 2 income streams save 2x more`;
+  }
+
+  // Generic smart default
+  if (net > 0) return `You have a positive balance of ${fmt(net)} — great foundation! Add more entries to unlock deeper insights and check out the Analytics tab for a breakdown`;
+  if (net < 0) return `You're currently ${fmt(Math.abs(net))} in the red. Let's fix that — pick one expense to cut this week, and log every purchase so we can find the leak`;
+  return `Ask me anything about your finances! I can analyze your spending, help with savings goals, or give you tips tailored to your actual numbers`;
+}
+
+/* Event listeners */
+aiSend?.addEventListener('click', () => sendToAI(aiInput?.value || ''));
+aiInput?.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    sendToAI(aiInput.value);
+  }
+});
+document.querySelectorAll('.ai-chip').forEach(chip => {
+  chip.addEventListener('click', () => sendToAI(chip.dataset.q));
+});
+
+/* ── RENDER ALL ─────────────────────────────────── */
+function renderAll() {
+  renderOverview();
+  renderJournal('journal-body');
+  renderRecurring();
+  const analytics    = document.getElementById('panel-analytics');
+  const goals_panel   = document.getElementById('panel-goals');
+  const budgets_panel = document.getElementById('panel-budgets');
+  if (analytics?.classList.contains('active'))    renderAnalytics();
+  if (goals_panel?.classList.contains('active'))  renderGoals();
+  if (budgets_panel?.classList.contains('active')) renderBudgets();
+}
+
+/* ── AUTO-LOGIN ─────────────────────────────────── */
+if (user) setTimeout(async () => { await syncPull(); showDashboard(); }, 50);
+
+/* ── TEEN CHART ANIMATION ─────────────────────── */
+(function initTeenChart() {
+  const factCard = document.getElementById('teen-fact-display');
+  const barItems = document.querySelectorAll('.chart-bar-item');
+  if (!factCard || !barItems.length) return;
+
+  const defaultFact = {
+    color: 'var(--purple-l)', eyebrow: 'Teen Average Monthly',
+    amount: '$2,150',
+    desc: 'The average teen with a part-time job spends over $2,000 per month — with very little saved.',
+    source: 'Morning Consult Teen Finance Report, 2024'
+  };
+
+  factCard.style.transition = 'opacity 0.2s ease, transform 0.2s ease';
+
+  function updateCard(data) {
+    factCard.style.opacity = '0';
+    factCard.style.transform = 'translateY(6px)';
+    setTimeout(() => {
+      factCard.querySelector('.dfc-icon').style.background = data.color;
+      factCard.querySelector('.dfc-eyebrow').textContent = data.eyebrow || data.label;
+      factCard.querySelector('.dfc-amount').textContent = data.amount;
+      factCard.querySelector('.dfc-desc').textContent = data.desc;
+      factCard.style.opacity = '1';
+      factCard.style.transform = 'none';
+    }, 180);
+  }
+
+  barItems.forEach(item => {
+    item.addEventListener('mouseenter', () => {
+      barItems.forEach(b => b.style.opacity = '0.3');
+      item.style.opacity = '1';
+      updateCard({
+        color: item.dataset.color || 'var(--purple-l)',
+        eyebrow: item.dataset.label,
+        amount: item.dataset.amount,
+        desc: item.dataset.fact,
+      });
+    });
+    item.addEventListener('mouseleave', () => {
+      barItems.forEach(b => b.style.opacity = '1');
+      updateCard(defaultFact);
+    });
+  });
+
+  // Animate bars on scroll
+  let animated = false;
+  const chartObs = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && !animated) {
+        animated = true;
+        barItems.forEach((item, i) => {
+          const fill = item.querySelector('.cbi-fill');
+          setTimeout(() => { fill.style.width = item.dataset.pct + '%'; }, i * 150 + 200);
+        });
+      }
+    });
+  }, { threshold: 0.2 });
+
+  const section = document.getElementById('teen-data');
+  if (section) chartObs.observe(section);
+})();</script>
+            
+        
+    </body>
+</html>
